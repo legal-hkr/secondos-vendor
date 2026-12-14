@@ -11,6 +11,7 @@ mkdir -p .repo/local_manifests && cp vendor/secondos/manifests/local.xml .repo/l
 repo sync -c --no-tags --no-clone-bundle -j8
 ```
 
+- `bootanimation/` – the SecondOS boot animation (416 x 416 px, round screens), inherited by the device products of watches with that screen.
 - `config/secondos.mk` – product configuration inherited by the device trees.
 - `permissions/secondos.xml` – software features (no `android.hardware.type.watch`, see the file).
 - `apps/launcher/` – the SecondOS launcher (`secondos-launcher`), imported as a privileged app signed with the platform key; its APK is copied here before the build.
