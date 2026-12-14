@@ -1,0 +1,18 @@
+// clockwork-ambient: a compatible implementation of the shared library of that
+// name that watch faces made for Wear OS declare as required. Without a library
+// of this name the package manager refuses to install them (the Montblanc faces
+// in the stock vendor partition, for one).
+
+java_library {
+    name: "clockwork-ambient",
+    srcs: ["src/**/*.java"],
+    sdk_version: "current",
+    installable: true,
+    required: ["clockwork-ambient.xml"],
+}
+
+prebuilt_etc {
+    name: "clockwork-ambient.xml",
+    sub_dir: "permissions",
+    src: "clockwork-ambient.xml",
+}

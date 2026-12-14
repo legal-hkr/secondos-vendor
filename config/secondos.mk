@@ -15,13 +15,18 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system_ext.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_product.mk)
 
+# Temporary, until the SecondOS launcher has its face picker: AOSP's live wallpaper
+# picker switches the watch face (faces are live wallpapers).
+PRODUCT_PACKAGES += \
+    LiveWallpapersPicker
+
 # 1 GB of RAM: Android Go defaults (low_ram, compilation filters, memory knobs).
 $(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
 
 # Watch. No android.hardware.type.watch feature: with it, the Android 11
 # system_server starts the closed Wear OS services (com.google.android.clockwork.*,
 # not in AOSP) and dies on the first one. It also skips StatusBarManagerService.
-# The watch behaviour comes from the SecondOS UI instead.
+# The watch behavior comes from the SecondOS UI instead.
 PRODUCT_CHARACTERISTICS := nosdcard,watch
 PRODUCT_COPY_FILES += \
     vendor/secondos/permissions/secondos.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/secondos.xml
@@ -31,5 +36,9 @@ PRODUCT_COPY_FILES += \
 ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb
 endif
+
+# Shared libraries that Wear OS apps declare as required (compatible implementations).
+PRODUCT_PACKAGES += \
+    clockwork-ambient
 
 PRODUCT_BRAND := SecondOS

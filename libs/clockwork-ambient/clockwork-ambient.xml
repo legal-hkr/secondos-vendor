@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Declares the clockwork-ambient shared library (libs/clockwork-ambient). -->
+<permissions>
+    <library name="clockwork-ambient" file="/system/framework/clockwork-ambient.jar" />
+</permissions>
