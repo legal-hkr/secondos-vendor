@@ -4,5 +4,7 @@
     <privapp-permissions package="sh.hnet.watch.launcher">
         <!-- Setting the watch face, a live wallpaper -->
         <permission name="android.permission.SET_WALLPAPER_COMPONENT" />
+        <!-- Back to the face when the watch wakes over another app -->
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
     </privapp-permissions>
 </permissions>
