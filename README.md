@@ -1,0 +1,17 @@
+# SecondOS – common configuration
+
+SecondOS is a de-Googled operating system for smartwatches, built from AOSP on top of the watch's stock kernel and vendor partition (Treble). This repository holds the part shared by all watches; each watch has its own `device/<maker>/<codename>` repository.
+
+Checked out as `vendor/secondos` in an AOSP tree:
+
+```
+repo init -u https://android.googlesource.com/platform/manifest -b android-security-11.0.0_r76 --depth=1
+git clone https://git.hnet.sh/hkr/secondos-vendor vendor/secondos
+mkdir -p .repo/local_manifests && cp vendor/secondos/manifests/local.xml .repo/local_manifests/secondos.xml
+repo sync -c --no-tags --no-clone-bundle -j8
+```
+
+- `config/secondos.mk` – product configuration inherited by the device trees.
+- `permissions/secondos.xml` – software features (no `android.hardware.type.watch`, see the file).
+- `manifests/local.xml` – drops AOSP board support for unrelated devices.
+- `manifests/pinned-r76.xml` – exact revisions of every AOSP project used (`repo manifest -r`).
