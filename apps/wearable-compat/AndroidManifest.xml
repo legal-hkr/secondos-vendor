@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Compatibility endpoints for watch faces built with androidx.wear.watchface. The library binds some services
+     of Wear OS's home under its fixed package name, com.google.android.wearable.app, and waits for them; SecondOS
+     answers there with its own code (no Google code, no Google services). Today: the complication data source
+     info service, which a face's editor needs before it hands back the style it committed. forceQueryable: the
+     faces don't declare these queries, and Android 11 would hide the package from them. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.google.android.wearable.app">
+
+    <application
+        android:forceQueryable="true"
+        android:label="SecondOS compatibility for watch faces">
+
+        <!-- androidx ComplicationDataSourceInfoRetriever -->
+        <service
+            android:name="sh.hnet.watch.compat.ComplicationInfoService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_GET_COMPLICATION_CONFIG" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

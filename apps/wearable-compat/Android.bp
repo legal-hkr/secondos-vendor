@@ -1,0 +1,10 @@
+// SecondOS's compatibility endpoints for Wear OS watch faces (see AndroidManifest.xml).
+
+android_app {
+    name: "SecondOSWearableCompat",
+    srcs: ["src/**/*.java"],
+    // forceQueryable (a system-only manifest attribute) needs the platform's private attributes
+    platform_apis: true,
+    certificate: "platform",
+    privileged: false,
+}

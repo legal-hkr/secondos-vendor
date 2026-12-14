@@ -14,6 +14,7 @@ repo sync -c --no-tags --no-clone-bundle -j8
 - `config/secondos.mk` – product configuration inherited by the device trees.
 - `permissions/secondos.xml` – software features (no `android.hardware.type.watch`, see the file).
 - `apps/launcher/` – the SecondOS launcher (`secondos-launcher`), imported as a privileged app signed with the platform key; its APK is copied here before the build.
+- `apps/wearable-compat/` – compatibility endpoints for Wear OS watch faces under the package name of Wear OS's home, which androidx.wear.watchface binds by that fixed name (the complication data source info service, answering "none" for now); SecondOS's own code.
 - `libs/clockwork-ambient/` – a compatible implementation of the `clockwork-ambient` shared library that Wear OS watch faces require ("ambient lite" not offered yet).
 - `overlay/` – settings for watches: the framework (the crown's press goes home, no lock screen by default, the buttons go to the launcher, the launcher's black default wallpaper, "SecondOS is starting"), the system settings' defaults (screen timeout 15 s, no heads-up notifications), AOSP's status bar without height (the launcher also disables its shade and icons).
 - `manifests/local.xml` – drops AOSP board support for unrelated devices.

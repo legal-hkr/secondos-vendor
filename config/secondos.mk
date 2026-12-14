@@ -44,8 +44,10 @@ endif
 PRODUCT_PACKAGES += \
     SecondOSLauncher
 
-# Shared libraries that Wear OS apps declare as required (compatible implementations).
+# Compatibility for Wear OS watch faces: the shared library they require, and the endpoints of Wear OS's
+# home they bind by its fixed package name (both SecondOS's own code).
 PRODUCT_PACKAGES += \
-    clockwork-ambient
+    clockwork-ambient \
+    SecondOSWearableCompat
 
 PRODUCT_BRAND := SecondOS
