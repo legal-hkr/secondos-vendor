@@ -6,5 +6,7 @@
         <permission name="android.permission.SET_WALLPAPER_COMPONENT" />
         <!-- Back to the face when the watch wakes over another app -->
         <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+        <!-- AOSP's status bar disabled: no shade, no icons, no heads-up -->
+        <permission name="android.permission.STATUS_BAR" />
     </privapp-permissions>
 </permissions>

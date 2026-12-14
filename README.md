@@ -15,6 +15,6 @@ repo sync -c --no-tags --no-clone-bundle -j8
 - `permissions/secondos.xml` – software features (no `android.hardware.type.watch`, see the file).
 - `apps/launcher/` – the SecondOS launcher (`secondos-launcher`), imported as a privileged app signed with the platform key; its APK is copied here before the build.
 - `libs/clockwork-ambient/` – a compatible implementation of the `clockwork-ambient` shared library that Wear OS watch faces require ("ambient lite" not offered yet).
-- `overlay/` – settings for watches: the framework (the crown's press goes home, no lock screen by default, the buttons go to the launcher), the system settings' defaults (screen timeout 15 s), SystemUI without its phone parts (status bar, shade, recents).
+- `overlay/` – settings for watches: the framework (the crown's press goes home, no lock screen by default, the buttons go to the launcher), the system settings' defaults (screen timeout 15 s, no heads-up notifications), AOSP's status bar without height (the launcher also disables its shade and icons).
 - `manifests/local.xml` – drops AOSP board support for unrelated devices.
 - `manifests/pinned-r76.xml` – exact revisions of every AOSP project used (`repo manifest -r`).

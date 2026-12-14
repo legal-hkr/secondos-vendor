@@ -3,4 +3,7 @@
 <resources>
     <!-- The screen sleeps after 15 s (the launcher's default; its options offer 10 s to 1 min) -->
     <integer name="def_screen_off_timeout">15000</integer>
+
+    <!-- No heads-up notifications from AOSP's SystemUI: the launcher shows new notifications itself -->
+    <integer name="def_heads_up_enabled">0</integer>
 </resources>

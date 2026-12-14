@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: AOSP's SystemUI stays (in Android 11 its keyguard needs its status bar), but the status bar
+     takes no room: the launcher is the watch's interface, and apps use the whole round screen. -->
+<resources>
+    <dimen name="status_bar_height_portrait">0dp</dimen>
+</resources>
