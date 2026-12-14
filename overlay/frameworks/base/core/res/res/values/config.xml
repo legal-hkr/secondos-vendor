@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: framework settings for watches. -->
+<resources>
+    <!-- The crown's press is the power key: while the screen is on it goes home (the launcher:
+         the app list on the face, back to the face elsewhere), as on Wear OS; the screen
+         sleeps by its timeout. -->
+    <integer name="config_shortPressOnPowerBehavior">4</integer>
+
+    <!-- No lock screen unless the user sets a screen lock: the phone's swipe-to-unlock
+         keyguard has no place on a watch. -->
+    <bool name="config_disableLockscreenByDefault">true</bool>
+</resources>

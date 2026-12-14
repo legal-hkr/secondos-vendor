@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: system settings' defaults for watches. -->
+<resources>
+    <!-- The screen sleeps after 15 s (the launcher's default; its options offer 10 s to 1 min) -->
+    <integer name="def_screen_off_timeout">15000</integer>
+</resources>

@@ -31,6 +31,9 @@ PRODUCT_CHARACTERISTICS := nosdcard,watch
 PRODUCT_COPY_FILES += \
     vendor/secondos/permissions/secondos.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/secondos.xml
 
+# Framework settings for watches (crown press, lock screen).
+PRODUCT_PACKAGE_OVERLAYS += vendor/secondos/overlay
+
 # Development builds: ADB over USB from the first boot (the framework otherwise
 # switches USB to "none" at boot completion while USB debugging is off).
 ifneq ($(TARGET_BUILD_VARIANT),user)
