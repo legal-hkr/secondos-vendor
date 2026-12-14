@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: the system's name where AOSP says "Phone" (product="default", the variant a watch gets). -->
+<resources>
+    <string name="android_start_title" product="default">SecondOS is starting…</string>
+    <string name="android_upgrading_title" product="default">SecondOS is updating…</string>
+</resources>

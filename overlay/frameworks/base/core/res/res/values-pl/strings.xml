@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="android_start_title" product="default">SecondOS się uruchamia…</string>
+    <string name="android_upgrading_title" product="default">SecondOS się aktualizuje…</string>
+</resources>

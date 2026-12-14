@@ -9,4 +9,12 @@
     <!-- No lock screen unless the user sets a screen lock: the phone's swipe-to-unlock
          keyguard has no place on a watch. -->
     <bool name="config_disableLockscreenByDefault">true</bool>
+
+    <!-- The default wallpaper is the launcher's black one (under the faces), not AOSP's image: it shows
+         while the system starts, before the launcher sets the face. -->
+    <string name="default_wallpaper_component" translatable="false">sh.hnet.watch.launcher/.face.BlankWallpaperService</string>
+
+    <!-- The fallback wallpaper while the face can't run yet (faces aren't direct boot aware, so the
+         system shows this one from boot until the storage is unlocked): the launcher's black one too. -->
+    <string name="image_wallpaper_component" translatable="false">sh.hnet.watch.launcher/.face.BlankWallpaperService</string>
 </resources>
