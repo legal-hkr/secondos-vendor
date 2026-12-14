@@ -37,6 +37,10 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb
 endif
 
+# The SecondOS UI (apps/): the launcher – watch face host and home.
+PRODUCT_PACKAGES += \
+    SecondOSLauncher
+
 # Shared libraries that Wear OS apps declare as required (compatible implementations).
 PRODUCT_PACKAGES += \
     clockwork-ambient

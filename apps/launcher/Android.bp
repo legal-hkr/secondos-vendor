@@ -1,0 +1,19 @@
+// The SecondOS launcher (sh.hnet.watch.launcher, repository secondos-launcher): built with Gradle,
+// imported here as a privileged system app and signed with the platform key. The APK is copied into
+// this directory before the build and is not kept in the repository.
+
+android_app_import {
+    name: "SecondOSLauncher",
+    apk: "SecondOSLauncher.apk",
+    certificate: "platform",
+    privileged: true,
+    // The AOSP handheld launcher of the first milestone
+    overrides: ["Launcher3QuickStep"],
+    required: ["privapp-permissions-sh.hnet.watch.launcher.xml"],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-sh.hnet.watch.launcher.xml",
+    sub_dir: "permissions",
+    src: "privapp-permissions-sh.hnet.watch.launcher.xml",
+}

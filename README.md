@@ -13,6 +13,7 @@ repo sync -c --no-tags --no-clone-bundle -j8
 
 - `config/secondos.mk` – product configuration inherited by the device trees.
 - `permissions/secondos.xml` – software features (no `android.hardware.type.watch`, see the file).
+- `apps/launcher/` – the SecondOS launcher (`secondos-launcher`), imported as a privileged app signed with the platform key; its APK is copied here before the build.
 - `libs/clockwork-ambient/` – a compatible implementation of the `clockwork-ambient` shared library that Wear OS watch faces require ("ambient lite" not offered yet).
 - `manifests/local.xml` – drops AOSP board support for unrelated devices.
 - `manifests/pinned-r76.xml` – exact revisions of every AOSP project used (`repo manifest -r`).

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privileged permissions of the SecondOS launcher. -->
+<permissions>
+    <privapp-permissions package="sh.hnet.watch.launcher">
+        <!-- Setting the watch face, a live wallpaper -->
+        <permission name="android.permission.SET_WALLPAPER_COMPONENT" />
+    </privapp-permissions>
+</permissions>
