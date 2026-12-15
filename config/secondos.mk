@@ -50,4 +50,10 @@ PRODUCT_PACKAGES += \
     clockwork-ambient \
     SecondOSWearableCompat
 
+# The system's version, shown by the SecondOS Settings app (ro.build.display.id is set by AOSP's build itself).
+# In /system/etc/prop.default: Android 11 has no PRODUCT_SYSTEM_PROPERTIES yet.
+SECONDOS_VERSION := 0.1
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.secondos.version=$(SECONDOS_VERSION)
+
 PRODUCT_BRAND := SecondOS
