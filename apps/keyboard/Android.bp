@@ -1,0 +1,13 @@
+// The SecondOS keyboard (sh.hnet.watch.keyboard, repository secondos-keyboard): built with Gradle, imported
+// here as an ordinary system app. It needs no system permission, so it is signed with the build's default
+// key, not the platform's. The APK is copied into this directory before the build and is not kept in the
+// repository.
+
+android_app_import {
+    name: "SecondOSKeyboard",
+    apk: "SecondOSKeyboard.apk",
+    default_dev_cert: true,
+    product_specific: true,
+    // AOSP's phone keyboard: unusable on the watch (tiny keys, typing blind)
+    overrides: ["LatinIME"],
+}

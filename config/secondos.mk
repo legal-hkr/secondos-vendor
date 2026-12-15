@@ -40,9 +40,10 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb
 endif
 
-# The SecondOS UI (apps/): the launcher – watch face host and home.
+# The SecondOS UI (apps/): the launcher – watch face host and home; the keyboard, in place of LatinIME.
 PRODUCT_PACKAGES += \
-    SecondOSLauncher
+    SecondOSLauncher \
+    SecondOSKeyboard
 
 # Compatibility for Wear OS watch faces: the shared library they require, and the endpoints of Wear OS's
 # home they bind by its fixed package name (both SecondOS's own code).
