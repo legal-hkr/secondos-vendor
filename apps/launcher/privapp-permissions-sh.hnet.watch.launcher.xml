@@ -8,5 +8,10 @@
         <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
         <!-- AOSP's status bar disabled: no shade, no icons, no heads-up -->
         <permission name="android.permission.STATUS_BAR" />
+        <!-- Quick settings: saved Wi-Fi networks, Bluetooth connections; the power menu -->
+        <permission name="android.permission.READ_WIFI_CREDENTIAL" />
+        <permission name="android.permission.BLUETOOTH_PRIVILEGED" />
+        <permission name="android.permission.REBOOT" />
+        <permission name="android.permission.RECOVERY" />
     </privapp-permissions>
 </permissions>

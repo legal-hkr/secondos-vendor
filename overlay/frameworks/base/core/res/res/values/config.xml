@@ -6,6 +6,10 @@
          sleeps by its timeout. -->
     <integer name="config_shortPressOnPowerBehavior">4</integer>
 
+    <!-- The crown's long press starts the "voice assistant" (no assistant exists on SecondOS), which the
+         launcher answers with its power menu – instead of the phone's global actions dialog. -->
+    <integer name="config_longPressOnPowerBehavior">4</integer>
+
     <!-- No lock screen unless the user sets a screen lock: the phone's swipe-to-unlock
          keyguard has no place on a watch. -->
     <bool name="config_disableLockscreenByDefault">true</bool>
@@ -17,4 +21,7 @@
     <!-- The fallback wallpaper while the face can't run yet (faces aren't direct boot aware, so the
          system shows this one from boot until the storage is unlocked): the launcher's black one too. -->
     <string name="image_wallpaper_component" translatable="false">sh.hnet.watch.launcher/.face.BlankWallpaperService</string>
+
+    <!-- The launcher reads the watch's notifications: its listener has access from the first boot -->
+    <string name="config_defaultListenerAccessPackages" translatable="false">sh.hnet.watch.launcher</string>
 </resources>
