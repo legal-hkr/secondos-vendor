@@ -8,4 +8,8 @@
     <!-- AppWidgetService runs only with this feature; the AOSP Launcher3 of the
          first milestone crashes without it. Revisit with the SecondOS launcher. -->
     <feature name="android.software.app_widgets" />
+    <!-- AutofillManagerService runs only with this feature, and Android 11's AutofillManager calls it without
+         checking when a field with text changes visibility: without it apps crash (Settings did, 15 Dec 2026).
+         No autofill service is installed: it runs idle. -->
+    <feature name="android.software.autofill" />
 </permissions>
