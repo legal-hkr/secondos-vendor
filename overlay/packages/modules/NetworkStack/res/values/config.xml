@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: network validation and captive portal detection ask GrapheneOS's connectivity check servers
+     instead of Google's (owner's D27 B, until SecondOS has its own under hnet.sh). The values are those of
+     GrapheneOS's NetworkStack (res/values/config.xml, "*_grapheneos", branch 17-qpr2) and FAQ ("What kind of
+     connections do the OS and bundled apps make by default?"). These are the config_* keys NetworkStack asks
+     to be overlaid, not its default_* ones. Compiled into InProcessNetworkStack, the network stack of this
+     image, through its library NetworkStackApiCurrentLib (this directory's res/). -->
+<resources>
+    <string name="config_captive_portal_http_url" translatable="false">http://connectivitycheck.grapheneos.network/generate_204</string>
+    <string name="config_captive_portal_https_url" translatable="false">https://connectivitycheck.grapheneos.network/generate_204</string>
+    <string-array name="config_captive_portal_fallback_urls" translatable="false">
+        <item>http://grapheneos.online/gen_204</item>
+        <item>http://grapheneos.online/generate_204</item>
+    </string-array>
+</resources>

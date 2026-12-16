@@ -37,4 +37,8 @@
     <!-- The time from the network: the NTP Pool, run by volunteers, nearest servers chosen (owner's D18), instead of
          AOSP's time.android.com (Google). -->
     <string name="config_ntpServer" translatable="false">pool.ntp.org</string>
+
+    <!-- The URL ConnectivityManager.getCaptivePortalServerUrl() returns (a login app's fallback page): the
+         same GrapheneOS server as the network stack's checks (owner's D27 B; overlay of NetworkStack). -->
+    <string name="config_networkCaptivePortalServerUrl" translatable="false">http://connectivitycheck.grapheneos.network/generate_204</string>
 </resources>
