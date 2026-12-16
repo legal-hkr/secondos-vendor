@@ -37,7 +37,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
 # The watch behavior comes from the SecondOS UI instead.
 PRODUCT_CHARACTERISTICS := nosdcard,watch
 PRODUCT_COPY_FILES += \
-    vendor/secondos/permissions/secondos.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/secondos.xml
+    vendor/secondos/permissions/secondos.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/secondos.xml \
+    vendor/secondos/permissions/secondos-component-overrides.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/secondos-component-overrides.xml
 
 # Framework settings for watches (crown press, lock screen).
 PRODUCT_PACKAGE_OVERLAYS += vendor/secondos/overlay
@@ -48,11 +49,13 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb
 endif
 
-# The SecondOS UI (apps/): the launcher – watch face host and home; the keyboard; Settings.
+# The SecondOS UI (apps/): the launcher – watch face host and home; the keyboard; Settings; the network
+# sign-in app, which replaces AOSP's CaptivePortalLogin (apps/portal/Android.bp).
 PRODUCT_PACKAGES += \
     SecondOSLauncher \
     SecondOSKeyboard \
-    SecondOSSettings
+    SecondOSSettings \
+    SecondOSPortal
 
 # Compatibility for Wear OS watch faces: the shared library they require, and the endpoints of Wear OS's
 # home they bind by its fixed package name (both SecondOS's own code).

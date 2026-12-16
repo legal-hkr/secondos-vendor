@@ -1,0 +1,27 @@
+// The SecondOS network sign-in app (sh.hnet.watch.portal, repository secondos-portal): built with Gradle, imported
+// here as a privileged system app signed with the platform key – the priority of its CAPTIVE_PORTAL filter counts only
+// for a privileged app, and MAINLINE_NETWORK_STACK (signature) is defined by PlatformNetworkPermissionConfig, which
+// the platform key signs. It keeps a uid of its own: WebView refuses the system uid. The APK is copied into this
+// directory before the build and is not kept in the repository.
+
+android_app_import {
+    name: "SecondOSPortal",
+    apk: "SecondOSPortal.apk",
+    certificate: "platform",
+    privileged: true,
+    // AOSP's sign-in app in both forms: CaptivePortalLogin from handheld_system.mk, and PlatformCaptivePortalLogin as
+    // a required module of InProcessNetworkStack (go_defaults). build/make/core/main.mk drops overridden modules from
+    // PRODUCT_PACKAGES and from the required modules alike. PlatformNetworkPermissionConfig stays: it defines
+    // MAINLINE_NETWORK_STACK. An image must always have an app for the intent (system_server doesn't catch its absence).
+    overrides: [
+        "PlatformCaptivePortalLogin",
+        "CaptivePortalLogin",
+    ],
+    required: ["privapp-permissions-sh.hnet.watch.portal.xml"],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-sh.hnet.watch.portal.xml",
+    sub_dir: "permissions",
+    src: "privapp-permissions-sh.hnet.watch.portal.xml",
+}

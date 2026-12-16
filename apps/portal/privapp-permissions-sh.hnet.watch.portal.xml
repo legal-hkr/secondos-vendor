@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privileged permissions of the SecondOS network sign-in app: none. INTERNET and ACCESS_NETWORK_STATE are normal,
+     MAINLINE_NETWORK_STACK a signature permission (the platform key). The list is kept for the app's privileged
+     permissions to come, as for the other SecondOS apps. -->
+<permissions>
+    <privapp-permissions package="sh.hnet.watch.portal" />
+</permissions>

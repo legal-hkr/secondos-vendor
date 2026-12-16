@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Components of AOSP apps that SecondOS switches off (SystemConfig's <component-override>, applied to system apps when
+  Android scans them, PackageManagerService.configurePackageComponents).
+
+  AOSP's captive portal sign-in app: SecondOS's own (sh.hnet.watch.portal) replaces it and overrides the module, but
+  Android 11's build still installs it because InProcessNetworkStack requires it (build/make/core/main.mk installs a
+  required module even when overridden). Its activity is disabled, so nothing can start it; the owner's choice,
+  16 Dec 2026, over keeping it as it is or changing AOSP's NetworkStack.
+-->
+<config>
+    <component-override package="com.android.captiveportallogin">
+        <component class=".CaptivePortalLoginActivity" enabled="false" />
+    </component-override>
+</config>
