@@ -1,9 +1,19 @@
 #!/bin/bash
-# Build the SecondOS images (system, system_ext, product) for one watch.
+# Build SecondOS for one watch, unsigned: the build directory for sign.sh.
 #
 #   vendor/secondos/build.sh DEVICE [userdebug|user]
 #
 # Run from anywhere inside the AOSP tree; DEVICE is the codename (e.g. bluefish).
+# The result is out/target/product/DEVICE/secondos/unsigned/: the target-files
+# package, AOSP's signing tools (otatools.zip, with zip2zip and apksigner.jar,
+# which Android 11 leaves out of it) and the certificates of AOSP's test keys
+# the build used, in their places in the tree (aosp-certs/). Copy the secondos/
+# directory to the computer with the release keys and sign it there with
+# sign.sh, which writes the images to flash next to unsigned/.
+#
+# The images the build leaves in out/ are signed with AOSP's public test keys,
+# with which anyone can sign an app that joins the system: never flash them on
+# a watch in use.
 #
 # SECONDOS_ADB_KEYS: a file in adb_keys format (one or more adbkey.pub lines)
 # with the computers ADB trusts from the first boot, in userdebug builds. Default:
@@ -37,4 +47,24 @@ export SECONDOS_ADB_KEYS
 
 source build/envsetup.sh
 lunch "secondos_${DEVICE}-${VARIANT}"
-m systemimage systemextimage productimage
+m systemimage systemextimage productimage target-files-package otatools-package zip2zip apksigner
+
+TARGET_FILES=$(ls -t "${ANDROID_PRODUCT_OUT}"/obj/PACKAGING/target_files_intermediates/*-target_files-*.zip | head -n 1)
+UNSIGNED=${ANDROID_PRODUCT_OUT}/secondos/unsigned
+rm -rf "${ANDROID_PRODUCT_OUT}/secondos"
+mkdir -p "${UNSIGNED}/aosp-certs"
+cp "${TARGET_FILES}" "${UNSIGNED}/target_files.zip"
+cp "${ANDROID_PRODUCT_OUT}/otatools.zip" "$(get_build_var SOONG_HOST_OUT_EXECUTABLES)/zip2zip" \
+    "${ANDROID_HOST_OUT}/framework/apksigner.jar" "${UNSIGNED}/"
+
+# sign_target_files_apks reads the certificates it replaces in the SELinux
+# policy from their places in the tree: AOSP's test keys and every module key
+# the build's APKs name (META/apkcerts.txt).
+{
+    ls build/make/target/product/security/*.x509.pem
+    unzip -p "${TARGET_FILES}" META/apkcerts.txt | sed -n 's/.* certificate="\([^"]*\.x509\.pem\)".*/\1/p'
+} | sort -u | while read -r cert; do
+    install -D -m 644 "${cert}" "${UNSIGNED}/aosp-certs/${cert}"
+done
+
+echo "Unsigned build: ${ANDROID_PRODUCT_OUT}/secondos (sign it with sign.sh)"

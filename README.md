@@ -22,3 +22,29 @@ repo sync -c --no-tags --no-clone-bundle -j8
 - `overlay/` – settings for watches: the framework (the crown's press goes home, its long press opens the launcher's power menu, the launcher reads notifications, no lock screen by default, the buttons go to the launcher, the launcher's black default wallpaper, "SecondOS is starting", round black "isn't responding" and "keeps stopping" dialogs with their choices in a column), the system settings' defaults (screen timeout 15 s, no heads-up notifications), AOSP's status bar without height (the launcher also disables its shade and icons), the permission controller's permission request as a round black screen with its choices in a column, Bluetooth (pairing requests go to SecondOS Settings, no phone book or message server), network validation against GrapheneOS's connectivity check servers instead of Google's.
 - `manifests/local.xml` – drops AOSP board support for unrelated devices.
 - `manifests/pinned-r76.xml` – exact revisions of every AOSP project used (`repo manifest -r`).
+- `build.sh`, `sign.sh`, `signing/` – building and signing (below).
+
+## Building and signing
+
+```
+vendor/secondos/build.sh bluefish          # in the AOSP tree
+sign.sh BUILD KEYSTORE                     # on the computer with the release keys
+```
+
+`build.sh` builds SecondOS unsigned into `out/target/product/<device>/secondos/unsigned/`: the target-files package, AOSP's signing tools (`otatools.zip`, with `zip2zip` and `apksigner.jar`, which Android 11 leaves out of it) and the certificates of AOSP's test keys in their places in the tree. Copy the `secondos/` directory to the computer with the keys and sign it there: `sign.sh` signs every app again the way AOSP signs releases (`sign_target_files_apks`, then `img_from_target_files`), replaces the certificates in the SELinux policy, tags the build `release-keys`, checks that neither an app nor the policy is left on a public AOSP key, and writes `system.img`, `system_ext.img`, `product.img` and `SHA256SUMS` next to `unsigned/`. It needs a JDK 17 or newer, `unzip` and coreutils on x86-64 Linux, and no AOSP tree. The images the build leaves in `out/` are signed with AOSP's public test keys, with which anyone can sign an app that joins the system: never flash them on a watch in use.
+
+The keys – `releasekey`, `platform`, `shared`, `media`, `networkstack` – live in one PKCS#12 keystore under one password, outside every repository, with a backup:
+
+```
+for key in releasekey platform shared media networkstack; do
+    keytool -genkeypair -keystore secondos.p12 -storetype PKCS12 -alias $key \
+        -keyalg RSA -keysize 4096 -sigalg SHA256withRSA -validity 10000 -dname "CN=SecondOS $key, O=SecondOS"
+done
+java signing/ExportKeys.java secondos.p12 signing/release-certs.txt
+```
+
+`sign.sh` asks for the password and reads the keys (`signing/ExportKeys.java`) into a directory in memory for the run only. `signing/release-certs.txt` holds the SHA-256 of the release certificates (public, in every APK): `sign.sh` refuses any other keystore.
+
+A watch moving to other keys keeps its data (Android accepts new signatures of system apps), but a data reset is the clean move.
+
+ADB asks for authorization on every build; a new computer is allowed on the watch. In userdebug builds, `SECONDOS_ADB_KEYS` can name a file with the public ADB keys (`~/.android/adbkey.pub`) of computers to trust from the first boot.
