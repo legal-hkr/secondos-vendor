@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SecondOS: the system's name where AOSP says "Phone" (product="default", the variant a watch gets). -->
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="android_start_title" product="default">SecondOS is starting…</string>
     <string name="android_upgrading_title" product="default">SecondOS is updating…</string>
+
+    <!-- "Isn't responding" and "keeps stopping" as "name – state" (Settings SPEC §8). The format arguments
+         are those AppNotRespondingDialog and AppErrorDialog pass: the activity's label first and the app's
+         second for anr_activity_application, the app's or the process's name first everywhere else. -->
+    <string name="anr_activity_application"><xliff:g id="application">%2$s</xliff:g> – not responding</string>
+    <string name="anr_activity_process"><xliff:g id="activity">%1$s</xliff:g> – not responding</string>
+    <string name="anr_application_process"><xliff:g id="application">%1$s</xliff:g> – not responding</string>
+    <string name="anr_process"><xliff:g id="process">%1$s</xliff:g> – not responding</string>
+    <string name="aerr_application_repeated"><xliff:g id="application">%1$s</xliff:g> – keeps stopping</string>
+    <string name="aerr_process_repeated"><xliff:g id="process">%1$s</xliff:g> – keeps stopping</string>
+
+    <!-- The crash dialog's "App info" button, a string of its own (LOGIKA-3 §6): AOSP's app_info stays as it
+         is (in Polish "O aplikacji", shorter than SPEC's wording) for anything else that may use it. -->
+    <string name="aerr_app_info">App info</string>
 </resources>

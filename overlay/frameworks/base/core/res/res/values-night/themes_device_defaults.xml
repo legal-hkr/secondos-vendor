@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: AOSP redefines this theme for night mode, which would win over values/ at night; the same round
+     dialog there (values/themes_device_defaults.xml). -->
+<resources>
+    <style name="Theme.DeviceDefault.Dialog.AppError" parent="Theme.SecondOS.Dialog.AppError" />
+</resources>

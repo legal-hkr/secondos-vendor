@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: "keeps stopping" on the round screen (Settings SPEC §3.12): "Close app" first and filled as the
+     recommended one, then "App info" (opens SecondOS Settings' app page by ACTION_APPLICATION_DETAILS_SETTINGS).
+     AppErrorDialog finds all five buttons as TextViews; restart, report and mute show only when their
+     settings or an error report receiver allow (none of them by default on SecondOS). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/secondos_dialog_buttons_margin">
+
+    <Button
+        android:id="@+id/aerr_close"
+        android:text="@string/aerr_close_app"
+        style="@style/Widget.SecondOS.DialogButton.Filled" />
+
+    <Button
+        android:id="@+id/aerr_app_info"
+        android:text="@string/aerr_app_info"
+        style="@style/Widget.SecondOS.DialogButton.Tonal" />
+
+    <Button
+        android:id="@+id/aerr_restart"
+        android:text="@string/aerr_restart"
+        style="@style/Widget.SecondOS.DialogButton.Tonal" />
+
+    <Button
+        android:id="@+id/aerr_report"
+        android:text="@string/aerr_report"
+        style="@style/Widget.SecondOS.DialogButton.Tonal" />
+
+    <Button
+        android:id="@+id/aerr_mute"
+        android:text="@string/aerr_mute"
+        style="@style/Widget.SecondOS.DialogButton.Tonal" />
+</LinearLayout>

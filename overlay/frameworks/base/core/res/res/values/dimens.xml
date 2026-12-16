@@ -3,4 +3,26 @@
      takes no room: the launcher is the watch's interface, and apps use the whole round screen. -->
 <resources>
     <dimen name="status_bar_height_portrait">0dp</dimen>
+
+    <!-- Round system dialogs (Settings SPEC §3.12), sized for a round screen about 208 dp across (Summit 3:
+         416 px at 320 dpi). The icon starts where the circle is already about 135 dp wide. -->
+    <dimen name="secondos_dialog_padding_top">26dp</dimen>
+    <!-- The last button can scroll up until its rounded ends are inside the circle (bottom edge at
+         about 176 dp of 208). -->
+    <dimen name="secondos_dialog_padding_bottom">32dp</dimen>
+    <!-- Title and text: inside the circle from the first title line down (the circle is about 186 dp
+         wide there, the text 160 dp). -->
+    <dimen name="secondos_dialog_text_padding">24dp</dimen>
+    <dimen name="secondos_dialog_icon_size">24dp</dimen>
+    <dimen name="secondos_dialog_icon_margin">8dp</dimen>
+    <dimen name="secondos_dialog_text_margin">4dp</dimen>
+    <dimen name="secondos_dialog_buttons_margin">12dp</dimen>
+    <!-- Buttons as Wear M3's Button: 52 dp high, 26 dp corners (shapes.large), 14 dp content padding,
+         4 dp apart in the column; 172 dp wide on the 208 dp circle. -->
+    <dimen name="secondos_dialog_button_side_margin">18dp</dimen>
+    <dimen name="secondos_dialog_button_spacing">4dp</dimen>
+    <dimen name="secondos_button_height">52dp</dimen>
+    <dimen name="secondos_button_corner">26dp</dimen>
+    <dimen name="secondos_button_padding_horizontal">14dp</dimen>
+    <dimen name="secondos_button_padding_vertical">6dp</dimen>
 </resources>

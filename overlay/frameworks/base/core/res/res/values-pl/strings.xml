@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="android_start_title" product="default">SecondOS się uruchamia…</string>
     <string name="android_upgrading_title" product="default">SecondOS się aktualizuje…</string>
+
+    <string name="anr_activity_application"><xliff:g id="application">%2$s</xliff:g> – nie odpowiada</string>
+    <string name="anr_activity_process"><xliff:g id="activity">%1$s</xliff:g> – nie odpowiada</string>
+    <string name="anr_application_process"><xliff:g id="application">%1$s</xliff:g> – nie odpowiada</string>
+    <string name="anr_process"><xliff:g id="process">%1$s</xliff:g> – nie odpowiada</string>
+    <string name="aerr_application_repeated"><xliff:g id="application">%1$s</xliff:g> – ciągle się zatrzymuje</string>
+    <string name="aerr_process_repeated"><xliff:g id="process">%1$s</xliff:g> – ciągle się zatrzymuje</string>
+    <string name="aerr_wait">Czekaj</string>
+    <string name="aerr_app_info">Informacje o aplikacji</string>
 </resources>

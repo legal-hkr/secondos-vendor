@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: Wear M3 Button's content color (onPrimary), disabled as Wear M3's. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="@color/secondos_disabled_content" />
+    <item android:color="@color/secondos_on_primary" />
+</selector>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: the system's error dialogs ("isn't responding", "keeps stopping", and with them the strict mode,
+     factory test and "waiting for debugger" dialogs, all BaseErrorDialog with this one theme) as round,
+     full-screen, black dialogs with their choices in a column (Settings SPEC §3.12, LOGIKA-3 §6). -->
+<resources>
+    <!-- Defined once and used by the day and night variants below. Every item that matters is set here,
+         because aapt2 merges an overlay's style with AOSP's instead of replacing it. -->
+    <style name="Theme.SecondOS.Dialog.AppError" parent="Theme.DeviceDefault.Dialog.Alert">
+        <!-- Not floating: the dialog window fills the screen -->
+        <item name="windowIsFloating">false</item>
+        <item name="windowBackground">@color/secondos_background</item>
+        <item name="windowNoTitle">true</item>
+        <item name="backgroundDimEnabled">false</item>
+        <item name="windowElevation">0dp</item>
+        <!-- AOSP's own items for this theme -->
+        <item name="windowContentTransitions">false</item>
+        <item name="windowActivityTransitions">false</item>
+        <item name="windowCloseOnTouchOutside">false</item>
+        <!-- The round window layout, with a column of buttons -->
+        <item name="alertDialogStyle">@style/AlertDialog.SecondOS.Round</item>
+        <item name="colorAccent">@color/secondos_primary</item>
+        <item name="textColorLink">@color/secondos_primary</item>
+    </style>
+
+    <!-- Dark in day mode too: the watch's interface is black everywhere (SPEC §2). -->
+    <style name="Theme.DeviceDefault.Dialog.AppError" parent="Theme.SecondOS.Dialog.AppError" />
+</resources>

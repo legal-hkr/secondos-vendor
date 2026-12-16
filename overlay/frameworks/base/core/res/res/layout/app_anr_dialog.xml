@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: "isn't responding" on the round screen (Settings SPEC §3.12): the choices in a column under
+     the title, "Wait" first and filled as the recommended one. AppNotRespondingDialog finds aerr_report,
+     aerr_close and aerr_wait as TextViews; aerr_report shows only with an error report receiver. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/secondos_dialog_buttons_margin">
+
+    <Button
+        android:id="@+id/aerr_wait"
+        android:text="@string/aerr_wait"
+        style="@style/Widget.SecondOS.DialogButton.Filled" />
+
+    <Button
+        android:id="@+id/aerr_close"
+        android:text="@string/aerr_close_app"
+        style="@style/Widget.SecondOS.DialogButton.Tonal" />
+
+    <Button
+        android:id="@+id/aerr_report"
+        android:text="@string/aerr_report"
+        style="@style/Widget.SecondOS.DialogButton.Tonal" />
+</LinearLayout>

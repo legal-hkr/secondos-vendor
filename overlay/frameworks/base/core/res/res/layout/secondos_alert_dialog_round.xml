@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: the window of the system's error dialogs (Theme.DeviceDefault.Dialog.AppError) on the round
+     screen: icon, title, text, then the choices in a column, the whole dialog scrolling (Settings SPEC §3.12).
+     AlertController (the plain one) finds its views by these IDs: parentPanel, topPanel, title_template, icon,
+     alertTitle, contentPanel with the ScrollView scrollView and message, customPanel with the FrameLayout
+     custom, buttonPanel with button1..3. The ANR and crash dialogs put their own buttons into custom. -->
+<!-- The outer ScrollView takes the focus so the crown scrolls it: rotary events go to the focused view
+     (ViewGroup.dispatchGenericFocusedEvent), and ScrollView scrolls on SOURCE_ROTARY_ENCODER. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:defaultFocusHighlightEnabled="false">
+
+    <requestFocus />
+
+    <LinearLayout
+        android:id="@+id/parentPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingTop="@dimen/secondos_dialog_padding_top"
+        android:paddingBottom="@dimen/secondos_dialog_padding_bottom">
+
+        <LinearLayout
+            android:id="@+id/topPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- The title's own horizontal padding would be replaced by the icon's (AlertController copies
+                 it when no icon is set), so the padding is here. -->
+            <LinearLayout
+                android:id="@+id/title_template"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:paddingStart="@dimen/secondos_dialog_text_padding"
+                android:paddingEnd="@dimen/secondos_dialog_text_padding">
+
+                <!-- AlertController's icon: shown only when a dialog calls setIcon(), which none of the
+                     error dialogs does. -->
+                <ImageView
+                    android:id="@+id/icon"
+                    android:layout_width="@dimen/secondos_dialog_icon_size"
+                    android:layout_height="@dimen/secondos_dialog_icon_size"
+                    android:layout_marginBottom="@dimen/secondos_dialog_icon_margin"
+                    android:scaleType="fitCenter"
+                    android:src="@null" />
+
+                <!-- One icon above the title for every error dialog (D23 A): the title belongs to this
+                     shared window, so a different icon per dialog would need framework code. -->
+                <ImageView
+                    android:layout_width="@dimen/secondos_dialog_icon_size"
+                    android:layout_height="@dimen/secondos_dialog_icon_size"
+                    android:layout_marginBottom="@dimen/secondos_dialog_icon_margin"
+                    android:scaleType="fitCenter"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/secondos_ic_error" />
+
+                <TextView
+                    android:id="@+id/alertTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    style="@style/Widget.SecondOS.DialogTitle" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- AlertController needs a ScrollView here; it measures to its whole text inside the outer
+             ScrollView, so only the outer one scrolls. -->
+        <FrameLayout
+            android:id="@+id/contentPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ScrollView
+                android:id="@+id/scrollView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <TextView
+                    android:id="@+id/message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:paddingTop="@dimen/secondos_dialog_text_margin"
+                    android:paddingStart="@dimen/secondos_dialog_text_padding"
+                    android:paddingEnd="@dimen/secondos_dialog_text_padding"
+                    style="@style/Widget.SecondOS.DialogText" />
+            </ScrollView>
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/customPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <FrameLayout
+                android:id="@+id/custom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </FrameLayout>
+
+        <!-- AlertDialog's own buttons (strict mode, factory test, debugger dialogs): positive first and
+             filled, as the recommended choice. -->
+        <LinearLayout
+            android:id="@+id/buttonPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/secondos_dialog_buttons_margin">
+
+            <Button
+                android:id="@+id/button1"
+                style="@style/Widget.SecondOS.DialogButton.Filled" />
+
+            <Button
+                android:id="@+id/button3"
+                style="@style/Widget.SecondOS.DialogButton.Tonal" />
+
+            <Button
+                android:id="@+id/button2"
+                style="@style/Widget.SecondOS.DialogButton.Tonal" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: the round system dialogs' window and buttons (Settings SPEC §3.12, board S20), drawn with
+     Views as close to the SecondOS apps' Wear M3 components as plain Views allow. Text sizes follow Wear
+     M3's type scale (titleMedium, bodyMedium, labelMedium) in sp, so they grow with the font size. -->
+<resources>
+    <!-- AlertController with our round window layout. controllerType normal is the plain AlertController
+         (the watch's MicroAlertController comes only with -watch resources, never selected here). -->
+    <style name="AlertDialog.SecondOS.Round" parent="AlertDialog.DeviceDefault">
+        <item name="layout">@layout/secondos_alert_dialog_round</item>
+        <item name="controllerType">normal</item>
+    </style>
+
+    <style name="Widget.SecondOS.DialogTitle" parent="">
+        <item name="textSize">16sp</item>
+        <item name="lineHeight">18sp</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="textColor">@color/secondos_on_surface</item>
+    </style>
+
+    <style name="Widget.SecondOS.DialogText" parent="">
+        <item name="textSize">14sp</item>
+        <item name="lineHeight">16sp</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="textColor">@color/secondos_on_surface_variant</item>
+    </style>
+
+    <!-- A Wear M3 Button in the dialog's column: full width of the column, text at the start. -->
+    <style name="Widget.SecondOS.DialogButton" parent="Widget.Material.Button">
+        <item name="layout_width">match_parent</item>
+        <item name="layout_height">wrap_content</item>
+        <item name="layout_marginStart">@dimen/secondos_dialog_button_side_margin</item>
+        <item name="layout_marginEnd">@dimen/secondos_dialog_button_side_margin</item>
+        <item name="layout_marginTop">@dimen/secondos_dialog_button_spacing</item>
+        <item name="minHeight">@dimen/secondos_button_height</item>
+        <item name="minWidth">0dp</item>
+        <item name="paddingStart">@dimen/secondos_button_padding_horizontal</item>
+        <item name="paddingEnd">@dimen/secondos_button_padding_horizontal</item>
+        <item name="paddingTop">@dimen/secondos_button_padding_vertical</item>
+        <item name="paddingBottom">@dimen/secondos_button_padding_vertical</item>
+        <item name="gravity">start|center_vertical</item>
+        <item name="textAlignment">viewStart</item>
+        <item name="textSize">15sp</item>
+        <item name="lineHeight">18sp</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="textAllCaps">false</item>
+        <!-- Wear M3 buttons have no elevation or press animation of the phone's Material buttons -->
+        <item name="stateListAnimator">@null</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- The recommended choice: Button (primary container) -->
+    <style name="Widget.SecondOS.DialogButton.Filled" parent="Widget.SecondOS.DialogButton">
+        <item name="background">@drawable/secondos_button_filled</item>
+        <item name="textColor">@color/secondos_button_filled_content</item>
+    </style>
+
+    <!-- The other choices: FilledTonalButton -->
+    <style name="Widget.SecondOS.DialogButton.Tonal" parent="Widget.SecondOS.DialogButton">
+        <item name="background">@drawable/secondos_button_tonal</item>
+        <item name="textColor">@color/secondos_button_tonal_content</item>
+    </style>
+</resources>
