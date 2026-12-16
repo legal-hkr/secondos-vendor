@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SecondOS: framework settings for watches. -->
 <resources>
+    <!-- App icons (adaptive) masked to a circle, as on Wear OS: AOSP's default is a rounded square, which
+         doesn't suit the round screen and the launcher's round list -->
+    <string name="config_icon_mask" translatable="false">"M50 0A50 50,0,1,1,50 100A50 50,0,1,1,50 0Z"</string>
+
     <!-- The crown's press is the power key: while the screen is on it goes home (the launcher:
          the app list on the face, back to the face elsewhere), as on Wear OS; the screen
          sleeps by its timeout. -->
