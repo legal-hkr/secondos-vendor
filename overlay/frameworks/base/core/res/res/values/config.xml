@@ -22,6 +22,11 @@
          system shows this one from boot until the storage is unlocked): the launcher's black one too. -->
     <string name="image_wallpaper_component" translatable="false">sh.hnet.watch.launcher/.face.BlankWallpaperService</string>
 
+    <!-- "Allow USB debugging?" and "Allow debugging on this network?" are SecondOS Settings' round dialogs,
+         not SystemUI's phone ones (Settings SPEC §3.12) -->
+    <string name="config_customAdbPublicKeyConfirmationComponent" translatable="false">sh.hnet.watch.settings/sh.hnet.watch.settings.dialogs.UsbDebuggingActivity</string>
+    <string name="config_customAdbWifiNetworkConfirmationComponent" translatable="false">sh.hnet.watch.settings/sh.hnet.watch.settings.dialogs.WifiDebuggingActivity</string>
+
     <!-- The launcher reads the watch's notifications: its listener has access from the first boot -->
     <string name="config_defaultListenerAccessPackages" translatable="false">sh.hnet.watch.launcher</string>
 </resources>
