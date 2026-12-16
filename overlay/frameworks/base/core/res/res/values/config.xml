@@ -33,4 +33,8 @@
 
     <!-- The launcher reads the watch's notifications: its listener has access from the first boot -->
     <string name="config_defaultListenerAccessPackages" translatable="false">sh.hnet.watch.launcher</string>
+
+    <!-- The time from the network: the NTP Pool, run by volunteers, nearest servers chosen (owner's D18), instead of
+         AOSP's time.android.com (Google). -->
+    <string name="config_ntpServer" translatable="false">pool.ntp.org</string>
 </resources>
