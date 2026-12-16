@@ -45,8 +45,19 @@ PRODUCT_PACKAGE_OVERLAYS += vendor/secondos/overlay
 
 # Development builds: ADB over USB from the first boot (the framework otherwise
 # switches USB to "none" at boot completion while USB debugging is off).
+#
+# ADB asks for authorization on every build. AOSP sets ro.adb.secure only for
+# user builds, and adbd lets it decide on debuggable builds and on unlocked
+# devices (system/core/adb/daemon/main.cpp), so a userdebug build would let any
+# computer in without asking. A new computer is authorized through Settings'
+# dialog (config_customAdbPublicKeyConfirmationComponent). SECONDOS_ADB_KEYS
+# (set by build.sh) names a file in adb_keys format with the computers trusted
+# from the first boot; AOSP installs it in eng and userdebug builds only.
 ifneq ($(TARGET_BUILD_VARIANT),user)
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    persist.sys.usb.config=adb \
+    ro.adb.secure=1
+PRODUCT_ADB_KEYS := $(SECONDOS_ADB_KEYS)
 endif
 
 # The SecondOS UI (apps/): the launcher – watch face host and home; the keyboard; Settings; the network
