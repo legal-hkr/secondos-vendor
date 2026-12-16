@@ -9,16 +9,24 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/base_system.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/base_system_ext.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/base_product.mk)
 
-# First milestone: the AOSP handheld UI (SystemUI, Launcher3, Settings), to check
-# the platform on the watch. Replaced by the SecondOS UI later.
+# The AOSP system partition of a handheld (its services, providers and system components).
 $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system_ext.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_product.mk)
 
-# Temporary, until the SecondOS launcher has its face picker: AOSP's live wallpaper
-# picker switches the watch face (faces are live wallpapers).
+# system_ext and product: what handheld_system_ext.mk and handheld_product.mk build on, without AOSP's
+# phone apps – SecondOS has its own (Settings LOGIKA §18). Kept from their lists: SystemUI
+# (silenced by the launcher, it still draws toasts and system dialogs), Provision (marks the watch set up
+# until SecondOS has its own first run), StorageManager, and the product's package list and overlays.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/media_system_ext.mk)
 PRODUCT_PACKAGES += \
-    LiveWallpapersPicker
+    Provision \
+    StorageManager \
+    SystemUI
+$(call inherit-product, $(SRC_TARGET_DIR)/product/media_product.mk)
+PRODUCT_PACKAGES += \
+    preinstalled-packages-platform-handheld-product.xml \
+    frameworks-base-overlays
+PRODUCT_PACKAGES_DEBUG += \
+    frameworks-base-overlays-debug
 
 # 1 GB of RAM: Android Go defaults (low_ram, compilation filters, memory knobs).
 $(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
