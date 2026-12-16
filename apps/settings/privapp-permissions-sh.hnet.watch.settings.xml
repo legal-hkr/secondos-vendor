@@ -13,5 +13,15 @@
         <permission name="android.permission.MANAGE_DEBUGGING" />
         <!-- The pairing screens over whatever is on screen, started by the pairing broadcast -->
         <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+        <!-- Battery: the estimate, the history, usage by app; battery saver -->
+        <permission name="android.permission.BATTERY_STATS" />
+        <permission name="android.permission.POWER_SAVER" />
+        <!-- The system's language -->
+        <permission name="android.permission.CHANGE_CONFIGURATION" />
+        <!-- Date, time and time zone set by hand -->
+        <permission name="android.permission.SET_TIME" />
+        <permission name="android.permission.SET_TIME_ZONE" />
+        <!-- Factory reset -->
+        <permission name="android.permission.MASTER_CLEAR" />
     </privapp-permissions>
 </permissions>
