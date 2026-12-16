@@ -1,0 +1,18 @@
+// The SecondOS Settings (sh.hnet.watch.settings, repository secondos-settings): built with Gradle, imported
+// here as a privileged system app and signed with the platform key (Wi-Fi's NETWORK_SETTINGS, airplane mode).
+// The APK is copied into this directory before the build and is not kept in the repository. AOSP's Settings
+// is no longer in the image (config/secondos.mk), so nothing is overridden.
+
+android_app_import {
+    name: "SecondOSSettings",
+    apk: "SecondOSSettings.apk",
+    certificate: "platform",
+    privileged: true,
+    required: ["privapp-permissions-sh.hnet.watch.settings.xml"],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-sh.hnet.watch.settings.xml",
+    sub_dir: "permissions",
+    src: "privapp-permissions-sh.hnet.watch.settings.xml",
+}

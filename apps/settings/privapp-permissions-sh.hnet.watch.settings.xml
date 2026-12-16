@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privileged permissions of the SecondOS Settings (the signature ones come with the platform key). -->
+<permissions>
+    <privapp-permissions package="sh.hnet.watch.settings">
+        <!-- About and a network's details: the device's own addresses; the serial number -->
+        <permission name="android.permission.LOCAL_MAC_ADDRESS" />
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+        <!-- Bluetooth: pairing, unpairing, connecting profiles -->
+        <permission name="android.permission.BLUETOOTH_PRIVILEGED" />
+        <!-- Global settings: developer options, debugging, the device's name -->
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+        <!-- USB and wireless debugging: authorizations, pairing -->
+        <permission name="android.permission.MANAGE_DEBUGGING" />
+        <!-- The pairing screens over whatever is on screen, started by the pairing broadcast -->
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+    </privapp-permissions>
+</permissions>
