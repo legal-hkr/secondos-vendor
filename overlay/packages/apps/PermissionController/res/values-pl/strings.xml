@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grant_dialog_button_allow_foreground">Podczas używania</string>
+    <string name="grant_dialog_button_deny">Nie zezwalaj</string>
+    <string name="grant_dialog_button_no_upgrade">Zachowaj „Podczas używania”</string>
+</resources>

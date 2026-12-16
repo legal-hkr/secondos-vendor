@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: the permission request on the round screen (owner's D20 A, Settings SPEC §3.12, board S20):
+     full screen, black, the group's icon on top, the question centered, then the choices in a column; the
+     allow choice the request offers (allow, allow always or while in use – never two of them at once) is
+     filled as the recommended one, the others tonal. Every ID and view type of AOSP's layout is kept:
+     GrantPermissionsViewHandlerImpl inflates this as its root ViewGroup, finds grant_singleton (tap =
+     cancel) and grant_dialog (swallows taps), permission_icon (ImageView), permission_message and
+     detail_message (TextView) and the ten buttons (Button), and shows only the buttons of the request. -->
+<!-- The ScrollView takes the focus so the crown scrolls it: rotary events go to the focused view
+     (ViewGroup.dispatchGenericFocusedEvent), and ScrollView scrolls on SOURCE_ROTARY_ENCODER. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:defaultFocusHighlightEnabled="false">
+
+    <requestFocus />
+
+    <!-- No padding here: grant_dialog fills it all, so no tap lands on grant_singleton and cancels -->
+    <LinearLayout
+        android:id="@+id/grant_singleton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:importantForAccessibility="no">
+
+        <LinearLayout
+            android:id="@+id/grant_dialog"
+            android:theme="@style/Theme.PermissionGrantDialog"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingTop="@dimen/secondos_dialog_padding_top"
+            android:paddingBottom="@dimen/secondos_dialog_padding_bottom"
+            android:background="@color/secondos_background"
+            android:importantForAccessibility="no">
+
+            <LinearLayout
+                android:id="@+id/content_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:paddingStart="@dimen/secondos_dialog_text_padding"
+                android:paddingEnd="@dimen/secondos_dialog_text_padding">
+
+                <!-- The group's icon from the platform, drawn in onSurface like the apps' dialog icons -->
+                <ImageView
+                    android:id="@+id/permission_icon"
+                    android:layout_width="@dimen/secondos_dialog_icon_size"
+                    android:layout_height="@dimen/secondos_dialog_icon_size"
+                    android:layout_marginBottom="@dimen/secondos_dialog_icon_margin"
+                    android:scaleType="fitCenter"
+                    android:tint="@color/secondos_on_surface" />
+
+                <TextView
+                    android:id="@+id/permission_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    style="@style/Widget.SecondOS.GrantTitle" />
+
+                <!-- Only for older apps asking for location in the background: the text with a link to the
+                     app's permission page -->
+                <TextView
+                    android:id="@+id/detail_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/secondos_dialog_text_margin"
+                    android:gravity="center_horizontal"
+                    style="@style/Widget.SecondOS.GrantText" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/secondos_dialog_buttons_margin">
+
+                <com.android.permissioncontroller.permission.ui.widget.SecureButton
+                    android:id="@+id/permission_allow_button"
+                    android:text="@string/grant_dialog_button_allow"
+                    style="@style/Widget.SecondOS.GrantButton.Filled" />
+
+                <com.android.permissioncontroller.permission.ui.widget.SecureButton
+                    android:id="@+id/permission_allow_always_button"
+                    android:text="@string/grant_dialog_button_allow_always"
+                    style="@style/Widget.SecondOS.GrantButton.Filled" />
+
+                <com.android.permissioncontroller.permission.ui.widget.SecureButton
+                    android:id="@+id/permission_allow_foreground_only_button"
+                    android:text="@string/grant_dialog_button_allow_foreground"
+                    style="@style/Widget.SecondOS.GrantButton.Filled" />
+
+                <com.android.permissioncontroller.permission.ui.widget.SecureButton
+                    android:id="@+id/permission_allow_one_time_button"
+                    android:text="@string/grant_dialog_button_allow_one_time"
+                    style="@style/Widget.SecondOS.GrantButton.Tonal" />
+
+                <com.android.permissioncontroller.permission.ui.widget.SecureButton
+                    android:id="@+id/permission_deny_button"
+                    android:text="@string/grant_dialog_button_deny"
+                    style="@style/Widget.SecondOS.GrantButton.Tonal" />
+
+                <com.android.permissioncontroller.permission.ui.widget.SecureButton
+                    android:id="@+id/permission_deny_and_dont_ask_again_button"
+                    android:text="@string/grant_dialog_button_deny"
+                    style="@style/Widget.SecondOS.GrantButton.Tonal" />
+
+                <com.android.permissioncontroller.permission.ui.widget.SecureButton
+                    android:id="@+id/permission_no_upgrade_button"
+                    android:text="@string/grant_dialog_button_no_upgrade"
+                    style="@style/Widget.SecondOS.GrantButton.Tonal" />
+
+                <com.android.permissioncontroller.permission.ui.widget.SecureButton
+                    android:id="@+id/permission_no_upgrade_and_dont_ask_again_button"
+                    android:text="@string/grant_dialog_button_no_upgrade"
+                    style="@style/Widget.SecondOS.GrantButton.Tonal" />
+
+                <com.android.permissioncontroller.permission.ui.widget.SecureButton
+                    android:id="@+id/permission_no_upgrade_one_time_button"
+                    android:text="@string/grant_dialog_button_no_upgrade_one_time"
+                    style="@style/Widget.SecondOS.GrantButton.Tonal" />
+
+                <com.android.permissioncontroller.permission.ui.widget.SecureButton
+                    android:id="@+id/permission_no_upgrade_one_time_and_dont_ask_again_button"
+                    android:text="@string/grant_dialog_button_no_upgrade_one_time"
+                    style="@style/Widget.SecondOS.GrantButton.Tonal" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

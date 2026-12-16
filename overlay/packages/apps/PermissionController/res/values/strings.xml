@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: the request's button labels short enough for the watch (Settings SPEC §3.12, §8). Only the
+     request dialog uses these keys (the TV, car and watch handlers aren't used on SecondOS). The "deny and
+     don't ask again" button shows grant_dialog_button_deny too, as in AOSP's layout. -->
+<resources>
+    <string name="grant_dialog_button_allow_foreground">While in use</string>
+    <string name="grant_dialog_button_deny">Don’t allow</string>
+    <string name="grant_dialog_button_no_upgrade">Keep “While in use”</string>
+</resources>

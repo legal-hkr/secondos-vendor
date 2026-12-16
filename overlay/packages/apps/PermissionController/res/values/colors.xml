@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: the Wear M3 color roles of the SecondOS apps' monochrome scheme (secondos-settings ui/Theme.kt:
+     tones of chroma 0, sRGB), for the round permission request drawn with Views. The same values as the
+     framework overlay's, which this app can't reference (they are private to the framework). -->
+<resources>
+    <color name="secondos_background">#FF000000</color>          <!-- background, tone 0 -->
+    <color name="secondos_on_surface">#FFE8E8E8</color>          <!-- onSurface, tone 92 -->
+    <color name="secondos_on_surface_variant">#FFC1C1C1</color>  <!-- onSurfaceVariant, tone 78 -->
+    <color name="secondos_primary">#FFC6C6C6</color>             <!-- primary, tone 80 -->
+    <color name="secondos_on_primary">#FF303030</color>          <!-- onPrimary, tone 20 -->
+    <color name="secondos_surface_container">#FF2A2A2A</color>   <!-- surfaceContainer, tone 17 -->
+    <!-- Wear M3's disabled button: container onSurface at 12 %, content onSurface at 38 % -->
+    <color name="secondos_disabled_container">#1FE8E8E8</color>
+    <color name="secondos_disabled_content">#61E8E8E8</color>
+</resources>

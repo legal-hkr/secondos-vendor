@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: the round permission request's text and buttons (Settings SPEC §3.12, board S20), as close to
+     the SecondOS apps' Wear M3 components as plain Views allow. Text sizes follow Wear M3's type scale
+     (titleMedium, bodyMedium, labelMedium) in sp, so they grow with the font size. New styles, used by our
+     grant_permissions.xml: AOSP's PermissionGrant* styles stay untouched (aapt2 would merge, not replace). -->
+<resources>
+    <style name="Widget.SecondOS.GrantTitle" parent="">
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineHeight">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/secondos_on_surface</item>
+    </style>
+
+    <style name="Widget.SecondOS.GrantText" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineHeight">16sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/secondos_on_surface_variant</item>
+        <item name="android:textColorLink">@color/secondos_primary</item>
+    </style>
+
+    <!-- A Wear M3 Button in the dialog's column: full width of the column, text at the start -->
+    <style name="Widget.SecondOS.GrantButton" parent="@android:style/Widget.Material.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/secondos_dialog_button_side_margin</item>
+        <item name="android:layout_marginEnd">@dimen/secondos_dialog_button_side_margin</item>
+        <item name="android:layout_marginTop">@dimen/secondos_dialog_button_spacing</item>
+        <item name="android:minHeight">@dimen/secondos_button_height</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">@dimen/secondos_button_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/secondos_button_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/secondos_button_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/secondos_button_padding_vertical</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineHeight">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <!-- Wear M3 buttons have no elevation or press animation of the phone's Material buttons -->
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <!-- The recommended choice: Button (primary container) -->
+    <style name="Widget.SecondOS.GrantButton.Filled" parent="Widget.SecondOS.GrantButton">
+        <item name="android:background">@drawable/secondos_button_filled</item>
+        <item name="android:textColor">@color/secondos_button_filled_content</item>
+    </style>
+
+    <!-- The other choices: FilledTonalButton -->
+    <style name="Widget.SecondOS.GrantButton.Tonal" parent="Widget.SecondOS.GrantButton">
+        <item name="android:background">@drawable/secondos_button_tonal</item>
+        <item name="android:textColor">@color/secondos_button_tonal_content</item>
+    </style>
+</resources>

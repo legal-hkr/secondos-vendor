@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: Wear M3 Button's container (primary), pill-shaped, with the theme's ripple. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?android:attr/colorControlHighlight">
+    <item>
+        <selector>
+            <item android:state_enabled="false">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/secondos_button_corner" />
+                    <solid android:color="@color/secondos_disabled_container" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/secondos_button_corner" />
+                    <solid android:color="@color/secondos_primary" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

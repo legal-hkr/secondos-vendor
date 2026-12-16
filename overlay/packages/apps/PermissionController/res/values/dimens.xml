@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: the round permission request, sized as the framework's round dialogs (framework overlay
+     values/dimens.xml) for a round screen about 208 dp across. -->
+<resources>
+    <dimen name="secondos_dialog_padding_top">26dp</dimen>
+    <dimen name="secondos_dialog_padding_bottom">32dp</dimen>
+    <dimen name="secondos_dialog_text_padding">24dp</dimen>
+    <dimen name="secondos_dialog_icon_size">24dp</dimen>
+    <dimen name="secondos_dialog_icon_margin">8dp</dimen>
+    <dimen name="secondos_dialog_text_margin">4dp</dimen>
+    <dimen name="secondos_dialog_buttons_margin">12dp</dimen>
+    <dimen name="secondos_dialog_button_side_margin">18dp</dimen>
+    <dimen name="secondos_dialog_button_spacing">4dp</dimen>
+    <dimen name="secondos_button_height">52dp</dimen>
+    <dimen name="secondos_button_corner">26dp</dimen>
+    <dimen name="secondos_button_padding_horizontal">14dp</dimen>
+    <dimen name="secondos_button_padding_vertical">6dp</dimen>
+</resources>
