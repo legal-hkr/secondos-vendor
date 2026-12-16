@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: Bluetooth settings for watches. -->
+<resources>
+    <!-- No phone book (PBAP) or message (MAP) server: the watch shares neither, and both ask for access
+         through a hard-coded class of AOSP's Settings, which SecondOS doesn't have (owner's D28 A). -->
+    <bool name="profile_supported_pbap">false</bool>
+    <bool name="profile_supported_map">false</bool>
+
+    <!-- SecondOS Settings handles pairing: the Bluetooth app sends it the pairing cancel and the profiles'
+         access requests (setPackage). AOSP also has this value in its translations, and a language's
+         copy wins over values/: values-pl is overlaid too. English (en-US) uses values/: for US English
+         the framework prefers the unqualified resources over en-GB, en-AU, en-CA, en-IN and en-XC
+         (ResTable_config::isLocaleBetterThan), so their copies don't apply. A language added to SecondOS
+         needs its own copy here. -->
+    <string name="pairing_ui_package">sh.hnet.watch.settings</string>
+</resources>

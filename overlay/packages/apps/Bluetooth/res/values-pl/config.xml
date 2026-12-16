@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: AOSP's Polish copy of this value would win over values/ (see values/config.xml). -->
+<resources>
+    <string name="pairing_ui_package">sh.hnet.watch.settings</string>
+</resources>
