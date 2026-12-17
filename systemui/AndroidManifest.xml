@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS's SystemUI is AOSP's SystemUI app: the same package and shared uid, so the framework's keyguard
+     binding (config_keyguardComponent), SystemUI's privileged permissions and the resource overlays for SystemUI
+     apply to it unchanged. Everything else comes from SystemUI-core's manifest, merged by the build into this
+     element, which therefore declares the namespace its attributes use (androidprv:alwaysFocusable). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:androidprv="http://schemas.android.com/apk/prv/res/android"
+        package="com.android.systemui"
+        android:sharedUserId="android.uid.systemui"
+        coreApp="true">
+</manifest>

@@ -1,0 +1,7 @@
+# SystemUI's own rules (the classes it loads by name, its views, plugins), kept in step with AOSP
+-include ../../../frameworks/base/packages/SystemUI/proguard.flags
+
+# Loaded by name from config_systemUIFactoryComponent
+-keep class sh.hnet.watch.systemui.SecondOSSystemUIFactory {
+    public <init>();
+}

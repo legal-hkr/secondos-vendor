@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A key on the bezel (BezelKeyView): its arc from secondosStartAngle to secondosEndAngle degrees, clockwise from
+         3 o'clock, caps included (the keyboard's Bean) -->
+    <declare-styleable name="SecondOSBezelKey">
+        <attr name="secondosStartAngle" format="float" />
+        <attr name="secondosEndAngle" format="float" />
+        <attr name="secondosIcon" format="reference" />
+    </declare-styleable>
+    <!-- Curved text along the edge (ArcTextView): at the top or the bottom, at most secondosMaxSweep degrees -->
+    <declare-styleable name="SecondOSArcText">
+        <attr name="secondosBottom" format="boolean" />
+        <attr name="secondosMaxSweep" format="float" />
+        <attr name="secondosTextSize" format="dimension" />
+        <attr name="secondosTextWeight" format="integer" />
+        <attr name="secondosTextColor" format="color" />
+    </declare-styleable>
+</resources>

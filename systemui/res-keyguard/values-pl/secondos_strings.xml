@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="secondos_kg_label_pin">PIN</string>
+    <string name="secondos_kg_error_wrong_pin">Nieprawidłowy PIN</string>
+    <string name="secondos_kg_try_again_in">Spróbuj ponownie za %s</string>
+    <string name="secondos_kg_duration_seconds">%d s</string>
+    <string name="secondos_kg_duration_minutes">%d min</string>
+</resources>

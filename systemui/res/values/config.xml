@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SecondOS's factory: AOSP's, with the watch's keyguard bouncer (SystemUIFactory.createKeyguardBouncer,
+         AOSP's hook for a device's own SystemUI) -->
+    <string name="config_systemUIFactoryComponent" translatable="false">sh.hnet.watch.systemui.SecondOSSystemUIFactory</string>
+</resources>

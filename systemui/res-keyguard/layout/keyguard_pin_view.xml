@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SecondOS: the watch's PIN pad (Settings SPEC §3.11, board S22) in place of AOSP's phone PIN bouncer. Laid out on the
+     208 dp circle, in the keyboard's number pad positions (keyboard SPEC §3.4): the time at the top, "PIN" or one
+     shape per digit at y 34, keys 44 x 32 dp at x 34, 82, 130 and y 51, 87, 123, 0 under 8 at (82, 159), Delete on
+     the right bezel. No confirm key (the PIN is checked after its last digit), unless its length is unknown; no
+     emergency button. The wait after too many attempts is on the bottom arc; a wrong PIN is a pop-up over the pad.
+
+     WatchPinView is AOSP's KeyguardPINView: the ids it and its parents look up are kept (pinEntry, key0..key9,
+     delete_button, key_enter, container, row0..row4), and the security message area is here, unseen, so that
+     KeyguardAbsKeyInputView's messages don't fall through to the phone's shade. -->
+<sh.hnet.watch.systemui.keyguard.WatchPinView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:androidprv="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/keyguard_pin_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/secondos_kg_background"
+        android:gravity="center"
+        android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/container"
+        android:layout_width="@dimen/secondos_kg_screen"
+        android:layout_height="@dimen/secondos_kg_screen"
+        android:layoutDirection="ltr">
+
+        <sh.hnet.watch.systemui.keyguard.TimeArcView
+            android:id="@+id/secondos_time"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            androidprv:secondosMaxSweep="70"
+            androidprv:secondosTextColor="@color/secondos_kg_time_text"
+            androidprv:secondosTextSize="@dimen/secondos_kg_time_text"
+            androidprv:secondosTextWeight="599" />
+
+        <sh.hnet.watch.systemui.keyguard.ShapeEntryView
+            android:id="@+id/pinEntry"
+            android:layout_width="@dimen/secondos_kg_entry_width"
+            android:layout_height="@dimen/secondos_kg_entry_height"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="@dimen/secondos_kg_entry_top"
+            android:contentDescription="@string/keyguard_accessibility_pin_area" />
+
+        <sh.hnet.watch.systemui.keyguard.WatchNumPadKey
+            android:id="@+id/key1"
+            android:layout_width="@dimen/secondos_kg_key_width"
+            android:layout_height="@dimen/secondos_kg_key_height"
+            android:layout_marginLeft="34dp"
+            android:layout_marginTop="51dp"
+            android:background="@drawable/secondos_kg_key_background"
+            androidprv:digit="1"
+            androidprv:textView="@+id/pinEntry" />
+        <sh.hnet.watch.systemui.keyguard.WatchNumPadKey
+            android:id="@+id/key2"
+            android:layout_width="@dimen/secondos_kg_key_width"
+            android:layout_height="@dimen/secondos_kg_key_height"
+            android:layout_marginLeft="82dp"
+            android:layout_marginTop="51dp"
+            android:background="@drawable/secondos_kg_key_background"
+            androidprv:digit="2"
+            androidprv:textView="@+id/pinEntry" />
+        <sh.hnet.watch.systemui.keyguard.WatchNumPadKey
+            android:id="@+id/key3"
+            android:layout_width="@dimen/secondos_kg_key_width"
+            android:layout_height="@dimen/secondos_kg_key_height"
+            android:layout_marginLeft="130dp"
+            android:layout_marginTop="51dp"
+            android:background="@drawable/secondos_kg_key_background"
+            androidprv:digit="3"
+            androidprv:textView="@+id/pinEntry" />
+        <sh.hnet.watch.systemui.keyguard.WatchNumPadKey
+            android:id="@+id/key4"
+            android:layout_width="@dimen/secondos_kg_key_width"
+            android:layout_height="@dimen/secondos_kg_key_height"
+            android:layout_marginLeft="34dp"
+            android:layout_marginTop="87dp"
+            android:background="@drawable/secondos_kg_key_background"
+            androidprv:digit="4"
+            androidprv:textView="@+id/pinEntry" />
+        <sh.hnet.watch.systemui.keyguard.WatchNumPadKey
+            android:id="@+id/key5"
+            android:layout_width="@dimen/secondos_kg_key_width"
+            android:layout_height="@dimen/secondos_kg_key_height"
+            android:layout_marginLeft="82dp"
+            android:layout_marginTop="87dp"
+            android:background="@drawable/secondos_kg_key_background"
+            androidprv:digit="5"
+            androidprv:textView="@+id/pinEntry" />
+        <sh.hnet.watch.systemui.keyguard.WatchNumPadKey
+            android:id="@+id/key6"
+            android:layout_width="@dimen/secondos_kg_key_width"
+            android:layout_height="@dimen/secondos_kg_key_height"
+            android:layout_marginLeft="130dp"
+            android:layout_marginTop="87dp"
+            android:background="@drawable/secondos_kg_key_background"
+            androidprv:digit="6"
+            androidprv:textView="@+id/pinEntry" />
+        <sh.hnet.watch.systemui.keyguard.WatchNumPadKey
+            android:id="@+id/key7"
+            android:layout_width="@dimen/secondos_kg_key_width"
+            android:layout_height="@dimen/secondos_kg_key_height"
+            android:layout_marginLeft="34dp"
+            android:layout_marginTop="123dp"
+            android:background="@drawable/secondos_kg_key_background"
+            androidprv:digit="7"
+            androidprv:textView="@+id/pinEntry" />
+        <sh.hnet.watch.systemui.keyguard.WatchNumPadKey
+            android:id="@+id/key8"
+            android:layout_width="@dimen/secondos_kg_key_width"
+            android:layout_height="@dimen/secondos_kg_key_height"
+            android:layout_marginLeft="82dp"
+            android:layout_marginTop="123dp"
+            android:background="@drawable/secondos_kg_key_background"
+            androidprv:digit="8"
+            androidprv:textView="@+id/pinEntry" />
+        <sh.hnet.watch.systemui.keyguard.WatchNumPadKey
+            android:id="@+id/key9"
+            android:layout_width="@dimen/secondos_kg_key_width"
+            android:layout_height="@dimen/secondos_kg_key_height"
+            android:layout_marginLeft="130dp"
+            android:layout_marginTop="123dp"
+            android:background="@drawable/secondos_kg_key_background"
+            androidprv:digit="9"
+            androidprv:textView="@+id/pinEntry" />
+        <sh.hnet.watch.systemui.keyguard.WatchNumPadKey
+            android:id="@+id/key0"
+            android:layout_width="@dimen/secondos_kg_key_width"
+            android:layout_height="@dimen/secondos_kg_key_height"
+            android:layout_marginLeft="82dp"
+            android:layout_marginTop="159dp"
+            android:background="@drawable/secondos_kg_key_background"
+            androidprv:digit="0"
+            androidprv:textView="@+id/pinEntry" />
+
+        <sh.hnet.watch.systemui.keyguard.BezelKeyView
+            android:id="@+id/delete_button"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/keyboardview_keycode_delete"
+            androidprv:secondosEndAngle="18"
+            androidprv:secondosIcon="@drawable/secondos_ic_backspace"
+            androidprv:secondosStartAngle="-18" />
+
+        <!-- Only for a PIN whose length Settings didn't store (set another way): on the left bezel, mirroring Delete -->
+        <sh.hnet.watch.systemui.keyguard.BezelKeyView
+            android:id="@+id/key_enter"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/keyboardview_keycode_enter"
+            android:visibility="gone"
+            androidprv:secondosEndAngle="198"
+            androidprv:secondosIcon="@drawable/secondos_ic_check"
+            androidprv:secondosStartAngle="162" />
+
+        <sh.hnet.watch.systemui.keyguard.ArcTextView
+            android:id="@+id/secondos_lockout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            androidprv:secondosBottom="true"
+            androidprv:secondosMaxSweep="110"
+            androidprv:secondosTextColor="@color/secondos_kg_error"
+            androidprv:secondosTextSize="@dimen/secondos_kg_lockout_text"
+            androidprv:secondosTextWeight="560" />
+
+        <com.android.keyguard.KeyguardMessageArea
+            android:id="@+id/keyguard_message_area"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <!-- Looked up by KeyguardPINView for its phone layout's animations, which this view replaces -->
+        <FrameLayout
+            android:id="@+id/row0"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/row1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/row2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/row3"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/row4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <!-- A wrong PIN (Wear M3's failure pop-up), over everything -->
+        <sh.hnet.watch.systemui.keyguard.FailurePopupView
+            android:id="@+id/secondos_failure"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+</sh.hnet.watch.systemui.keyguard.WatchPinView>

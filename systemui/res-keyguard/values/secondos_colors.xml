@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The keyguard's colors: Wear Material 3 color roles of the SecondOS apps' monochrome scheme (the launcher's palette;
+     secondos-settings ui/Theme.kt: tones of chroma 0 in sRGB, the same values as the framework overlay's
+     secondos_* colors), and Wear Material 3's own error roles (androidx.wear.compose.material3 1.7.2,
+     tokens/ColorTokens and PaletteTokens), which the apps keep. -->
+<resources>
+    <color name="secondos_kg_background">#FF000000</color>            <!-- background, tone 0 -->
+    <color name="secondos_kg_on_background">#FFFFFFFF</color>         <!-- onBackground, tone 100 -->
+    <color name="secondos_kg_on_surface">#FFE8E8E8</color>            <!-- onSurface, tone 92 -->
+    <color name="secondos_kg_on_surface_variant">#FFC1C1C1</color>    <!-- onSurfaceVariant, tone 78 -->
+    <color name="secondos_kg_primary">#FFC6C6C6</color>               <!-- primary, tone 80 -->
+    <color name="secondos_kg_primary_container">#FF474747</color>     <!-- primaryContainer, tone 30 -->
+    <color name="secondos_kg_on_primary_container">#FFE2E2E2</color>  <!-- onPrimaryContainer, tone 90 -->
+    <color name="secondos_kg_surface_container">#FF2A2A2A</color>     <!-- surfaceContainer, tone 17 -->
+    <!-- TimeText's color: onBackground at luminance 80 (TimeTextDefaults.timeTextStyle), tone 80 -->
+    <color name="secondos_kg_time_text">#FFC6C6C6</color>
+    <!-- Disabled buttons: container onSurface at 12 %, content onSurface at 38 % (Wear M3's own alphas) -->
+    <color name="secondos_kg_disabled_container">#1FE8E8E8</color>
+    <color name="secondos_kg_disabled_content">#61E8E8E8</color>
+    <!-- Error roles: error (Error80), errorDim (Error70), onError (Error10) -->
+    <color name="secondos_kg_error">#FFF2B8B5</color>
+    <color name="secondos_kg_error_dim">#FFEC928E</color>
+    <!-- The failure pop-up's icon container: onError at 80 % (ConfirmationDialogDefaults.failureColors) -->
+    <color name="secondos_kg_failure_container">#CC410E0B</color>
+</resources>

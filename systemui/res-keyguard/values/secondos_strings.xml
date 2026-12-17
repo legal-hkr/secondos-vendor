@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The PIN pad's texts (Settings SPEC §8, "Security") -->
+<resources>
+    <string name="secondos_kg_label_pin">PIN</string>
+    <string name="secondos_kg_error_wrong_pin">Wrong PIN</string>
+    <!-- %s: secondos_kg_duration_seconds or secondos_kg_duration_minutes -->
+    <string name="secondos_kg_try_again_in">Try again in %s</string>
+    <string name="secondos_kg_duration_seconds">%d s</string>
+    <string name="secondos_kg_duration_minutes">%d min</string>
+</resources>

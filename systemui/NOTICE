@@ -1,0 +1,13 @@
+SecondOS's SystemUI is AOSP's SystemUI (frameworks/base/packages/SystemUI, Apache License 2.0, Copyright The
+Android Open Source Project) with the watch's keyguard bouncer. Besides AOSP's own code, it carries these works
+of The Android Open Source Project, under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0):
+
+- The PIN pad's shapes (res-keyguard/drawable/secondos_pin_shape_*.xml): Material 3 Expressive's shapes as
+  androidx.compose.material3.MaterialShapes defines them (Jetpack Compose Material 3 1.5.0, MaterialShapes.kt,
+  Copyright 2024), built with androidx.graphics.shapes 1.0.1 (Copyright 2022) by tools/shapes, which carries the
+  ported definitions.
+- The failure pop-up's icon (res-keyguard/drawable/secondos_ic_failure.xml): Wear Material 3's generic failure icon
+  (androidx.wear.compose.material3 1.7.2, wear_m3c_error, Copyright 2024).
+- The icons of Delete and of the confirm key (secondos_ic_backspace.xml, secondos_ic_check.xml): Material Symbols
+  ("backspace", "check"), Copyright Google LLC, Apache License 2.0, as in the SecondOS keyboard.

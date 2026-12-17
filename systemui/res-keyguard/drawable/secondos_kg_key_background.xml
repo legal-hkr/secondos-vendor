@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A digit key: a rounded rectangle whose radius is half its height, as the keyboard's (keyboard SPEC §2.3) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/secondos_kg_key_radius" />
+    <solid android:color="@color/secondos_kg_key_container" />
+</shape>

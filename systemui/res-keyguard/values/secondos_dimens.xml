@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The bouncer fills the round screen: no margins around the security views (AOSP: 8 dp on top, 36 dp at the
+         sides, for a phone's bouncer) -->
+    <dimen name="keyguard_security_view_top_margin">0dp</dimen>
+    <dimen name="keyguard_security_view_lateral_margin">0dp</dimen>
+
+    <!-- The PIN pad (Settings SPEC §3.11) is laid out on the 208 dp circle of the round screen (Summit 3: 416 px at
+         320 dpi), in the keyboard's number pad positions (keyboard SPEC §3.4, round/Panels.kt). -->
+    <dimen name="secondos_kg_screen">208dp</dimen>
+    <!-- The digit keys: 44 x 32 dp, fully rounded, the digit at 19 dp, fixed (the keyboard's) -->
+    <dimen name="secondos_kg_key_width">44dp</dimen>
+    <dimen name="secondos_kg_key_height">32dp</dimen>
+    <dimen name="secondos_kg_key_radius">16dp</dimen>
+    <dimen name="secondos_kg_key_text">19dp</dimen>
+    <!-- The beans on the bezel (Delete; the confirm key only for a PIN of unknown length): radius 90 dp, 22 dp thick,
+         icons 20 dp (the keyboard's `BezelBean`) -->
+    <dimen name="secondos_kg_bean_radius">90dp</dimen>
+    <dimen name="secondos_kg_bean_thickness">22dp</dimen>
+    <dimen name="secondos_kg_bean_icon">20dp</dimen>
+    <!-- The row of "PIN" or the shapes, centred at y 34 dp: one 17 dp shape per digit, 7 dp apart, in the circle's
+         width there (6 shapes; more only shrink them) -->
+    <dimen name="secondos_kg_entry_top">22dp</dimen>
+    <dimen name="secondos_kg_entry_height">24dp</dimen>
+    <dimen name="secondos_kg_entry_width">140dp</dimen>
+    <dimen name="secondos_kg_shape_size">17dp</dimen>
+    <dimen name="secondos_kg_shape_gap">7dp</dimen>
+    <!-- "PIN": Wear M3 titleSmall (14 sp, grows with the font scale) -->
+    <dimen name="secondos_kg_label_text">14sp</dimen>
+    <!-- Curved text 2 dp from the edge (Wear M3 PaddingDefaults.edgePadding). The time: TimeText's arcMedium (15 sp,
+         grows with the font scale), at most 70°. The wait: arcSmall's 14 sp, fixed, on the bottom arc at most 110°
+         (SPEC: fully readable at font scale 1.24, as the keyboard's fixed curved label). -->
+    <dimen name="secondos_kg_arc_padding">2dp</dimen>
+    <dimen name="secondos_kg_time_text">15sp</dimen>
+    <dimen name="secondos_kg_lockout_text">14dp</dimen>
+    <!-- The failure pop-up as Wear M3's ConfirmationDialog with text (Settings' FailurePopup): an 80 dp icon container
+         (a circle turning into a 26 dp rounded square), the 52 dp icon, the text 8 dp under it in titleMedium
+         (16 sp), 12 % of the screen's width free at the sides. -->
+    <dimen name="secondos_kg_failure_container">80dp</dimen>
+    <dimen name="secondos_kg_failure_corner">26dp</dimen>
+    <dimen name="secondos_kg_failure_icon">52dp</dimen>
+    <dimen name="secondos_kg_failure_spacing">8dp</dimen>
+    <dimen name="secondos_kg_failure_side">25dp</dimen>
+    <dimen name="secondos_kg_failure_text">16sp</dimen>
+</resources>

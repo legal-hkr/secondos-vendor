@@ -1,0 +1,31 @@
+// SecondOS's SystemUI: AOSP's SystemUI (the SystemUI-core library, unchanged) with the watch's keyguard bouncer –
+// the PIN pad of Settings SPEC §3.11 (S22) – built the way AOSP builds its SystemUI for cars (CarSystemUI): its own
+// classes and resources on top of the library, its own SystemUIFactory (config_systemUIFactoryComponent), the same
+// package and shared uid (com.android.systemui), installed in place of AOSP's SystemUI. KeyguardViewMediator,
+// KeyguardUpdateMonitor and the rest of AOSP's keyguard logic are the library's.
+
+android_app {
+    name: "SecondOSSystemUI",
+
+    srcs: ["src/**/*.java"],
+    // Ours over the library's: keyguard_pin_view and the bouncer's dimensions, the factory's class name
+    resource_dirs: [
+        "res-keyguard",
+        "res",
+    ],
+    static_libs: ["SystemUI-core"],
+
+    overrides: ["SystemUI"],
+
+    platform_apis: true,
+    system_ext_specific: true,
+    certificate: "platform",
+    privileged: true,
+
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+    },
+    dxflags: ["--multi-dex"],
+
+    required: ["privapp_whitelist_com.android.systemui"],
+}
