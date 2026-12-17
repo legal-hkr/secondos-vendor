@@ -15,11 +15,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system.mk)
 # system_ext and product: what handheld_system_ext.mk and handheld_product.mk build on, without AOSP's
 # phone apps – SecondOS has its own (Settings LOGIKA §18). Kept from their lists: SystemUI, as SecondOS's
 # variant of it (systemui/: AOSP's SystemUI with the watch's PIN pad as its keyguard bouncer; silenced by the
-# launcher, it still draws toasts and system dialogs), Provision (marks the watch set up until SecondOS has its
-# own first run), StorageManager, and the product's package list and overlays.
+# launcher, it still draws toasts and system dialogs), StorageManager, and the product's package list and
+# overlays. Not Provision: Settings' first run takes its place (Settings LOGIKA-5a).
 $(call inherit-product, $(SRC_TARGET_DIR)/product/media_system_ext.mk)
 PRODUCT_PACKAGES += \
-    Provision \
     StorageManager \
     SecondOSSystemUI
 $(call inherit-product, $(SRC_TARGET_DIR)/product/media_product.mk)
