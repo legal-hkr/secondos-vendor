@@ -32,5 +32,8 @@
         <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
         <!-- Permission pages follow grants made elsewhere -->
         <permission name="android.permission.OBSERVE_GRANT_REVOKE_PERMISSIONS" />
+        <!-- Stage 4: the trust agent behind "Blokuj po zdjęciu" and locking the watch when it is taken off -->
+        <permission name="android.permission.PROVIDE_TRUST_AGENT" />
+        <permission name="android.permission.LOCK_DEVICE" />
     </privapp-permissions>
 </permissions>
