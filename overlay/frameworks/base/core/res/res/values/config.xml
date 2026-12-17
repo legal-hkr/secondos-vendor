@@ -18,6 +18,11 @@
          keyguard has no place on a watch. -->
     <bool name="config_disableLockscreenByDefault">true</bool>
 
+    <!-- Setting a PIN writes nothing to the config partition (owner's D34 A): AOSP keeps a handle of the credential
+         there for factory reset protection, which only a setup wizard checks and SecondOS has none, while the same
+         partition holds the bootloader's OEM unlock flag. -->
+    <bool name="config_enableCredentialFactoryResetProtection">false</bool>
+
     <!-- The default wallpaper is the launcher's black one (under the faces), not AOSP's image: it shows
          while the system starts, before the launcher sets the face. -->
     <string name="default_wallpaper_component" translatable="false">sh.hnet.watch.launcher/.face.BlankWallpaperService</string>
