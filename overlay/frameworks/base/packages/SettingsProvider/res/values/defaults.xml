@@ -10,4 +10,9 @@
     <!-- A locked watch shows its notifications without their content ("Tylko nazwa aplikacji", Settings SPEC §3.11),
          unless an app marks one as public -->
     <bool name="def_lock_screen_allow_private_notifications">false</bool>
+
+    <!-- No automatic time zone: the watch has no mobile network (ro.radio.noril), and Android 11 takes a zone set by
+         hand – the user's, or the phone's through the bridge (bridge LOGIKA-2 §5) – only while this is off
+         (TimeZoneDetectorStrategyImpl.setDeviceTimeZoneIfRequired). -->
+    <bool name="def_auto_time_zone">false</bool>
 </resources>
