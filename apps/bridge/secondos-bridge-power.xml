@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The SecondOS bridge keeps its link to the phone in Doze (Android honors it for system apps only). -->
+<config>
+    <allow-in-power-save package="sh.hnet.watch.bridge" />
+</config>

@@ -1,0 +1,19 @@
+// The SecondOS bridge (sh.hnet.watch.bridge, repository secondos-bridge, module :watch): the watch's side of the
+// phone link, without UI. Built with Gradle, imported here as a system app – persistent, its own uid – and signed
+// with the platform key (the time detectors, Bluetooth's I/O capability). Not privileged: the platform key grants
+// what it needs. Its own SELinux domain, secondos_bridge_app (device sepolicy): as platform_app it could not reach
+// the time detectors. The APK is copied into this directory before the build and is not kept in the repository.
+
+android_app_import {
+    name: "SecondOSBridge",
+    apk: "SecondOSBridge.apk",
+    certificate: "platform",
+    required: ["secondos-bridge-power.xml"],
+}
+
+// Doze doesn't throttle the link (bridge LOGIKA-1 §2), as Android's own system services in platform.xml.
+prebuilt_etc {
+    name: "secondos-bridge-power.xml",
+    sub_dir: "sysconfig",
+    src: "secondos-bridge-power.xml",
+}
