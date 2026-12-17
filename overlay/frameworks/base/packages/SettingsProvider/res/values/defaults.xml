@@ -6,4 +6,8 @@
 
     <!-- No heads-up notifications from AOSP's SystemUI: the launcher shows new notifications itself -->
     <integer name="def_heads_up_enabled">0</integer>
+
+    <!-- A locked watch shows its notifications without their content ("Tylko nazwa aplikacji", Settings SPEC §3.11),
+         unless an app marks one as public -->
+    <bool name="def_lock_screen_allow_private_notifications">false</bool>
 </resources>
