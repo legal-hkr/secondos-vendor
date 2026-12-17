@@ -53,10 +53,14 @@ PRODUCT_PACKAGE_OVERLAYS += vendor/secondos/overlay
 # dialog (config_customAdbPublicKeyConfirmationComponent). SECONDOS_ADB_KEYS
 # (set by build.sh) names a file in adb_keys format with the computers trusted
 # from the first boot; AOSP installs it in eng and userdebug builds only.
+#
+# The kernel's messages go into logd as well (logd reads them by default on eng builds only), so the
+# persistent log (persist.logd.logpersistd=logcatd) keeps them across a crash: the kernel has no pstore.
 ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.sys.usb.config=adb \
-    ro.adb.secure=1
+    ro.adb.secure=1 \
+    ro.logd.kernel=true
 PRODUCT_ADB_KEYS := $(SECONDOS_ADB_KEYS)
 endif
 
