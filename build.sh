@@ -33,6 +33,13 @@ cd "$(dirname "$(readlink -f "$0")")/../.."
 # it only from the environment (read-only in product configuration).
 export PLATFORM_SECURITY_PATCH=2023-12-01
 
+# Every build is its own build number, so every image has its own fingerprint, as on AOSP's build servers. With the
+# same fingerprint a watch flashed with a newer build sees no update: the package manager keeps its parsed packages
+# (keyed by the fingerprint and, with the fixed file times of images made from target-files, never older than the
+# APK) – a changed app ran with its old manifest (secondos-43).
+export BUILD_NUMBER=${BUILD_NUMBER:-$(date -u +%Y%m%d%H%M)}
+echo "Build number ${BUILD_NUMBER}"
+
 if [[ -z ${SECONDOS_ADB_KEYS} && -f ${HOME}/Projekty/SecondOS/adb_keys ]]; then
     SECONDOS_ADB_KEYS=${HOME}/Projekty/SecondOS/adb_keys
 fi
@@ -47,6 +54,12 @@ export SECONDOS_ADB_KEYS
 
 source build/envsetup.sh
 lunch "secondos_${DEVICE}-${VARIANT}"
+
+# The build properties carry the build number and fingerprint, but AOSP's build reads them from files the build.prop
+# rules don't depend on (a build server builds from a clean tree; neither an incremental build nor installclean
+# regenerates them): the generated ones go, so this build writes its own.
+rm -f "${ANDROID_PRODUCT_OUT}"/obj/ETC/system_build_prop_intermediates/build.prop \
+    "${ANDROID_PRODUCT_OUT}"/{system,system_ext,product}/build.prop
 m systemimage systemextimage productimage target-files-package otatools-package zip2zip apksigner
 
 TARGET_FILES=$(ls -t "${ANDROID_PRODUCT_OUT}"/obj/PACKAGING/target_files_intermediates/*-target_files-*.zip | head -n 1)
