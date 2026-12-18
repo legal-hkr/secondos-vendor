@@ -5,3 +5,8 @@
 -keep class sh.hnet.watch.systemui.SecondOSSystemUIFactory {
     public <init>();
 }
+
+# Loaded by name from config_systemUIVendorServiceComponent
+-keep class sh.hnet.watch.systemui.keyguard.WatchLockPolicy {
+    public <init>(android.content.Context);
+}
