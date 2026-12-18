@@ -7,9 +7,15 @@
   Android 11's build still installs it because InProcessNetworkStack requires it (build/make/core/main.mk installs a
   required module even when overridden). Its activity is disabled, so nothing can start it; the owner's choice,
   16 Dec 2026, over keeping it as it is or changing AOSP's NetworkStack.
+
+  AOSP's Files (DocumentsUI): it stays, as the system's document picker other apps open, but without its entry in the
+  app list – a file manager doesn't fit the watch's screen (owner, 18 Dec 2026), as Android Go devices hide it.
 -->
 <config>
     <component-override package="com.android.captiveportallogin">
         <component class=".CaptivePortalLoginActivity" enabled="false" />
+    </component-override>
+    <component-override package="com.android.documentsui">
+        <component class=".LauncherActivity" enabled="false" />
     </component-override>
 </config>
