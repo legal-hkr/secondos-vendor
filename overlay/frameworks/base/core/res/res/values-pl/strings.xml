@@ -3,6 +3,10 @@
     <string name="android_start_title" product="default">SecondOS się uruchamia…</string>
     <string name="android_upgrading_title" product="default">SecondOS się aktualizuje…</string>
 
+    <!-- The shutdown dialog's title before a factory reset: AOSP's ("Przywracanie danych fabrycznych") doesn't fit the
+         round screen (owner's test, 18 Dec 2026); Settings asks "Wyczyścić zegarek?" -->
+    <string name="reboot_to_reset_title">Czyszczenie zegarka</string>
+
     <string name="anr_activity_application"><xliff:g id="application">%2$s</xliff:g> – nie odpowiada</string>
     <string name="anr_activity_process"><xliff:g id="activity">%1$s</xliff:g> – nie odpowiada</string>
     <string name="anr_application_process"><xliff:g id="application">%1$s</xliff:g> – nie odpowiada</string>
