@@ -14,6 +14,11 @@
          launcher answers with its power menu – instead of the phone's global actions dialog. -->
     <integer name="config_longPressOnPowerBehavior">4</integer>
 
+    <!-- Also during the first run (AOSP holds the long press back until the user's setup is complete): a watch
+         that can't be turned off before its first run ends has no power menu at all. The launcher shows only the
+         menu then and steps aside when it closes. -->
+    <bool name="config_allowStartActivityForLongPressOnPowerInSetup">true</bool>
+
     <!-- No lock screen unless the user sets a screen lock: the phone's swipe-to-unlock
          keyguard has no place on a watch. -->
     <bool name="config_disableLockscreenByDefault">true</bool>
