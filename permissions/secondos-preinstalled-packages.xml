@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Of what Montblanc installed in the stock vendor partition, SecondOS keeps only the watch faces (owner, 18 Dec 2026).
+  The partition stays untouched; these packages are left uninstalled for every user – Android 11's user-type package
+  whitelist (SystemConfig <install-in-user-type>, UserSystemPackageInstaller; "never whitelisted but blacklisted":
+  installed for no user type). Applied at a first boot (after a data reset): Android doesn't uninstall a package that
+  was already installed when the system is updated.
+  Qualcomm's services in the vendor partition stay: the hardware's.
+-->
+<config>
+    <!-- Montblanc's compass (off-centre, no Polish; SecondOS gets its own) -->
+    <install-in-user-type package="com.montblanc.smartwatch.compass">
+        <do-not-install-in user-type="FULL" />
+        <do-not-install-in user-type="PROFILE" />
+    </install-in-user-type>
+    <!-- Montblanc's stopwatch -->
+    <install-in-user-type package="com.montblanc.smartwatch.stopwatch">
+        <do-not-install-in user-type="FULL" />
+        <do-not-install-in user-type="PROFILE" />
+    </install-in-user-type>
+    <!-- The manufacturer's service and factory test tool (Internet, location, microphone, phone) -->
+    <install-in-user-type package="com.cei.servicetool">
+        <do-not-install-in user-type="FULL" />
+        <do-not-install-in user-type="PROFILE" />
+    </install-in-user-type>
+</config>

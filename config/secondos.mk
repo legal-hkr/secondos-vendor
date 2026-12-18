@@ -38,7 +38,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
 PRODUCT_CHARACTERISTICS := nosdcard,watch
 PRODUCT_COPY_FILES += \
     vendor/secondos/permissions/secondos.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/secondos.xml \
-    vendor/secondos/permissions/secondos-component-overrides.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/secondos-component-overrides.xml
+    vendor/secondos/permissions/secondos-component-overrides.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/secondos-component-overrides.xml \
+    vendor/secondos/permissions/secondos-preinstalled-packages.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/secondos-preinstalled-packages.xml
 
 # Framework settings for watches (crown press, lock screen).
 PRODUCT_PACKAGE_OVERLAYS += vendor/secondos/overlay
