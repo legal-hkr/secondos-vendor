@@ -62,7 +62,9 @@ rm -f "${ANDROID_PRODUCT_OUT}"/obj/ETC/system_build_prop_intermediates/build.pro
     "${ANDROID_PRODUCT_OUT}"/{system,system_ext,product}/build.prop
 m systemimage systemextimage productimage target-files-package otatools-package zip2zip apksigner
 
-TARGET_FILES=$(ls -t "${ANDROID_PRODUCT_OUT}"/obj/PACKAGING/target_files_intermediates/*-target_files-*.zip | head -n 1)
+# The newest package. Read to the end of the list (sed, not head): a reader that leaves after the first line breaks
+# the pipe once the list of earlier packages is long, and with pipefail the build ended here, its result not written.
+TARGET_FILES=$(ls -t "${ANDROID_PRODUCT_OUT}"/obj/PACKAGING/target_files_intermediates/*-target_files-*.zip | sed -n 1p)
 UNSIGNED=${ANDROID_PRODUCT_OUT}/secondos/unsigned
 rm -rf "${ANDROID_PRODUCT_OUT}/secondos"
 mkdir -p "${UNSIGNED}/aosp-certs"
