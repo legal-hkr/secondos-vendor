@@ -67,13 +67,14 @@ endif
 
 # The SecondOS UI (apps/): the launcher – watch face host and home; the keyboard; Settings; the network
 # sign-in app, which replaces AOSP's CaptivePortalLogin (apps/portal/Android.bp); the bridge to the phone,
-# without UI (apps/bridge/Android.bp).
+# without UI (apps/bridge/Android.bp); Health – the health and workout apps (apps/health/Android.bp).
 PRODUCT_PACKAGES += \
     SecondOSLauncher \
     SecondOSKeyboard \
     SecondOSSettings \
     SecondOSPortal \
-    SecondOSBridge
+    SecondOSBridge \
+    SecondOSHealth
 
 # Compatibility for Wear OS watch faces: the shared library they require, and the endpoints of Wear OS's
 # home they bind by its fixed package name (both SecondOS's own code).

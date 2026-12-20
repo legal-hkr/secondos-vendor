@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What SecondOS Health may do without asking: exactly this, and no more. Not fixed: a user can take it back. -->
+<exceptions>
+    <exception package="sh.hnet.watch.health">
+        <!-- The step counter -->
+        <permission name="android.permission.ACTIVITY_RECOGNITION" fixed="false" />
+    </exception>
+</exceptions>

@@ -1,0 +1,20 @@
+// SecondOS Health (sh.hnet.watch.health, repository secondos-health): the watch's health and workout apps in one
+// package. Built with Gradle, imported here as a system app – persistent, counting steps from the watch's start –
+// and signed with the platform key (its providers are for the SecondOS apps only). Not privileged: what it needs
+// beyond the ordinary is named in its default-permissions file. The APK is copied into this directory before the
+// build and is not kept in the repository.
+
+android_app_import {
+    name: "SecondOSHealth",
+    apk: "SecondOSHealth.apk",
+    certificate: "platform",
+    required: ["default-permissions-sh.hnet.watch.health.xml"],
+}
+
+// The runtime permissions the app has from the first start, as a part of the system (AOSP's own way for the apps
+// of a system image: DefaultPermissionGrantPolicy). A watch has nobody to ask before its first step.
+prebuilt_etc {
+    name: "default-permissions-sh.hnet.watch.health.xml",
+    sub_dir: "default-permissions",
+    src: "default-permissions-sh.hnet.watch.health.xml",
+}
