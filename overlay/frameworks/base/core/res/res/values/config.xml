@@ -51,4 +51,10 @@
     <!-- The URL ConnectivityManager.getCaptivePortalServerUrl() returns (a login app's fallback page): the
          same GrapheneOS server as the network stack's checks (owner's D27 B; overlay of NetworkStack). -->
     <string name="config_networkCaptivePortalServerUrl" translatable="false">http://connectivitycheck.grapheneos.network/generate_204</string>
+
+    <!-- The doze component: the dream Android starts every time the watch goes to sleep, which says what the sleeping
+         watch's screen does. On SecondOS it is the launcher's: the screen off, or – "Zawsze włączony ekran" – the
+         face in its ambient look (the launcher's ambient/AmbientDreamService). AOSP's own always-on switch
+         (config_dozeAlwaysOnDisplayAvailable) stays off: it turns on SystemUI's always-on display for phones. -->
+    <string name="config_dozeComponent" translatable="false">sh.hnet.watch.launcher/sh.hnet.watch.launcher.ambient.AmbientDreamService</string>
 </resources>
