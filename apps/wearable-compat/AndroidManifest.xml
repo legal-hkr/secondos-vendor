@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Compatibility endpoints for watch faces built with androidx.wear.watchface. The library binds some services
      of Wear OS's home under its fixed package name, com.google.android.wearable.app, and waits for them; SecondOS
-     answers there with its own code (no Google code, no Google services). Today: the complication data source
-     info service, which a face's editor needs before it hands back the style it committed. forceQueryable: the
-     faces don't declare these queries, and Android 11 would hide the package from them. -->
+     answers there with its own code (no Google code, no Google services): the complication data source info
+     service, which a face's editor needs before it hands back the style it committed; the permission under which
+     apps' sources of data for faces are bound; and the receiver of those sources' word that they have something
+     new, passed on to the launcher, which is the host of the faces. forceQueryable: the faces don't declare these
+     queries, and Android 11 would hide the package from them. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.google.android.wearable.app">
+
+    <!-- Wear's complication data sources declare their service with this permission, so that only the host of the
+         faces binds it. Wear OS's home defines it; here it goes to what is signed as the system – the launcher. -->
+    <permission
+        android:name="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER"
+        android:protectionLevel="signature" />
+
+    <!-- The launcher takes the word about a source only from who holds this (its own signature permission) -->
+    <uses-permission android:name="sh.hnet.watch.launcher.permission.SLOT_SOURCES" />
 
     <application
         android:forceQueryable="true"
@@ -19,5 +30,15 @@
                 <action android:name="android.support.wearable.complications.ACTION_GET_COMPLICATION_CONFIG" />
             </intent-filter>
         </service>
+
+        <!-- androidx ComplicationDataSourceUpdateRequester: an app's source says it has something new -->
+        <receiver
+            android:name="sh.hnet.watch.compat.SourceUpdateReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_REQUEST_UPDATE" />
+                <action android:name="android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>
