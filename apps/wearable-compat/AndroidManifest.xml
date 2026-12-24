@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Compatibility endpoints for watch faces built with androidx.wear.watchface. The library binds some services
+<!-- Compatibility endpoints for watch faces built with androidx.wear.watchface, and for tiles. The library binds some services
      of Wear OS's home under its fixed package name, com.google.android.wearable.app, and waits for them; SecondOS
      answers there with its own code (no Google code, no Google services): the complication data source info
      service, which a face's editor needs before it hands back the style it committed; the permission under which
      apps' sources of data for faces are bound; and the receiver of those sources' word that they have something
-     new, passed on to the launcher, which is the host of the faces. forceQueryable: the faces don't declare these
-     queries, and Android 11 would hide the package from them. -->
+     new, passed on to the launcher, which is the host of the faces. The same two for apps' tiles (androidx.wear.tiles).
+     forceQueryable: the faces don't declare these queries, and Android 11 would hide the package from them. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.google.android.wearable.app">
 
@@ -15,13 +15,21 @@
         android:name="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER"
         android:protectionLevel="signature" />
 
-    <!-- The launcher takes the word about a source only from who holds this (its own signature permission) -->
+    <!-- The same for apps' tiles: only the launcher, which shows them, binds their services -->
+    <permission
+        android:name="com.google.android.wearable.permission.BIND_TILE_PROVIDER"
+        android:protectionLevel="signature" />
+
+    <!-- The launcher takes the word about a source or a tile only from who holds this (its own signature permission) -->
     <uses-permission android:name="sh.hnet.watch.launcher.permission.SLOT_SOURCES" />
 
-    <!-- Whether an app has the source it speaks for (Offered) -->
+    <!-- Whether an app has the source or the tile it speaks for (Offered) -->
     <queries>
         <intent>
             <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+        </intent>
+        <intent>
+            <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
         </intent>
     </queries>
 
@@ -47,5 +55,14 @@
                 <action android:name="android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL" />
             </intent-filter>
         </receiver>
+
+        <!-- androidx TileService.getUpdater: an app's tile has something new -->
+        <service
+            android:name="sh.hnet.watch.compat.TileUpdateService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_UPDATE_REQUESTER" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>
