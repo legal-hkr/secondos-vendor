@@ -1,0 +1,5 @@
+The time zone data (tzdata) comes from the Time Zone Database of IANA (https://www.iana.org/time-zones), which is in the
+public domain.
+
+The lists of zones by country and by network (tzlookup.xml, telephonylookup.xml) are the Android Open Source Project's,
+Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0), brought up to the same data for SecondOS.

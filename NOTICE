@@ -33,6 +33,13 @@ The Android Open Source Project, Apache License, Version 2.0 (http://www.apache.
 - overlay/: the resources take the place of AOSP's of the same names and keep their names and view IDs; parts of
   overlay/packages/apps/PermissionController/res/layout/grant_permissions.xml, of the themes and of the styles follow
   AOSP's files.
+- tzdata/countryzones.txt and tzdata/zone.tab.patch, and tzlookup.xml and telephonylookup.xml in tzdata/files/, which
+  are made from them: from AOSP's time zone data (system/timezone), brought up to IANA's 2026f.
+
+The Time Zone Database of IANA (https://www.iana.org/time-zones), in the public domain: tzdata/files/tzdata.
+
+ICU by Unicode, Inc., under its own license (tzdata/files/LICENSE-ICU): tzdata/files/icu_tzdata.dat, ICU's form of the
+same data.
 
 Material Symbols by Google, Apache License, Version 2.0:
 

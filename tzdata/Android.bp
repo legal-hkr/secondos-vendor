@@ -1,0 +1,67 @@
+// The time zones of the whole system: AOSP 11's module com.android.tzdata with newer data. AOSP's own copy in the tree
+// is IANA's 2020a, which gives the wrong time wherever the rules changed since (Mexico, Iran, Jordan, western Canada,
+// Morocco and others) and doesn't know the zones that came later. The files are made by update.sh, with AOSP's own
+// tools and in the format of Android 11 (tz_version: 004.001).
+//
+// Mounted as /apex/com.android.tzdata, the name in apex_manifest.json: there bionic, ART and ICU look first. The old
+// copy in /system/usr/share/zoneinfo is AOSP's fallback for a system without the module.
+
+apex {
+    name: "com.android.tzdata.secondos",
+    defaults: ["com.android.tzdata-defaults"],
+    apex_name: "com.android.tzdata",
+    manifest: "apex_manifest.json",
+    overrides: ["com.android.tzdata"],
+    prebuilts: [
+        "secondos_tz_version",
+        "secondos_tzdata",
+        "secondos_tzlookup.xml",
+        "secondos_telephonylookup.xml",
+        "secondos_icu_tzdata.dat",
+    ],
+}
+
+prebuilt_etc {
+    name: "secondos_tz_version",
+    src: "files/tz_version",
+    notice: "files/NOTICE",
+    filename: "tz_version",
+    sub_dir: "tz",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "secondos_tzdata",
+    src: "files/tzdata",
+    notice: "files/NOTICE",
+    filename: "tzdata",
+    sub_dir: "tz",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "secondos_tzlookup.xml",
+    src: "files/tzlookup.xml",
+    notice: "files/NOTICE",
+    filename: "tzlookup.xml",
+    sub_dir: "tz",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "secondos_telephonylookup.xml",
+    src: "files/telephonylookup.xml",
+    notice: "files/NOTICE",
+    filename: "telephonylookup.xml",
+    sub_dir: "tz",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "secondos_icu_tzdata.dat",
+    src: "files/icu_tzdata.dat",
+    notice: "files/LICENSE-ICU",
+    filename: "icu_tzdata.dat",
+    sub_dir: "icu",
+    installable: false,
+}

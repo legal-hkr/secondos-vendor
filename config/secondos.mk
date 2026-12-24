@@ -82,6 +82,10 @@ PRODUCT_PACKAGES += \
     clockwork-ambient \
     SecondOSWearableCompat
 
+# The time zones as of IANA's newest release, in place of AOSP 11's of 2020 (tzdata/).
+PRODUCT_PACKAGES += \
+    com.android.tzdata.secondos
+
 # The GNU General Public License, which SecondOS's own code is under (Android.bp).
 PRODUCT_PACKAGES += \
     secondos-license.txt
