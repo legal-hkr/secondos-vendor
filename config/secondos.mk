@@ -82,6 +82,10 @@ PRODUCT_PACKAGES += \
     clockwork-ambient \
     SecondOSWearableCompat
 
+# The GNU General Public License, which SecondOS's own code is under (Android.bp).
+PRODUCT_PACKAGES += \
+    secondos-license.txt
+
 # The system's version, shown by the SecondOS Settings app (ro.build.display.id is set by AOSP's build itself).
 # In /system/etc/prop.default: Android 11 has no PRODUCT_SYSTEM_PROPERTIES yet.
 SECONDOS_VERSION := 0.1

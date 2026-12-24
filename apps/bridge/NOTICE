@@ -1,0 +1,30 @@
+SecondOS bridge (sh.hnet.watch.bridge)
+
+Copyright (C) 2026 HKr
+
+SecondOS bridge is free software under the GNU General Public License, version 3. Its text is in this list as
+"secondos-license" and in /system/etc/secondos-license.txt. Source code: https://git.hnet.sh/hkr/secondos-bridge
+
+It contains the works of others below.
+
+Under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0):
+
+AndroidX (Core, Collection, Lifecycle), Copyright The Android Open Source Project
+
+Kotlin and kotlinx.coroutines, kotlinx.serialization, Copyright JetBrains s.r.o. and contributors
+
+Bouncy Castle, under the MIT License:
+
+Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org).
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sub license, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions: The above copyright notice and this
+permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

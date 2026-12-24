@@ -1,0 +1,18 @@
+SecondOS Settings (sh.hnet.watch.settings)
+
+Copyright (C) 2026 HKr
+
+SecondOS Settings is free software under the GNU General Public License, version 3. Its text is in this list as
+"secondos-license" and in /system/etc/secondos-license.txt. Source code: https://git.hnet.sh/hkr/secondos-settings
+
+It contains the works of others below.
+
+Under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0):
+
+AndroidX (Jetpack Compose, Compose for Wear OS, Navigation 3, Lifecycle, Activity, Core), Copyright The Android Open Source Project
+
+Kotlin and kotlinx.coroutines, kotlinx.serialization, Copyright JetBrains s.r.o. and contributors
+
+ZXing, Copyright ZXing authors
+
+Material Symbols, Copyright Google LLC

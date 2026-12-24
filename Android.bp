@@ -1,0 +1,8 @@
+// The license of SecondOS's own code, on the watch: a copy goes with every image, and the image's list of licenses
+// (NOTICE.xml.gz, shown by Settings) carries it for the apps' NOTICE files, which refer to it.
+
+prebuilt_etc {
+    name: "secondos-license.txt",
+    src: "LICENSE",
+    notice: "LICENSE",
+}
