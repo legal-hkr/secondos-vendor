@@ -18,6 +18,13 @@
     <!-- The launcher takes the word about a source only from who holds this (its own signature permission) -->
     <uses-permission android:name="sh.hnet.watch.launcher.permission.SLOT_SOURCES" />
 
+    <!-- Whether an app has the source it speaks for (Offered) -->
+    <queries>
+        <intent>
+            <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+        </intent>
+    </queries>
+
     <application
         android:forceQueryable="true"
         android:label="SecondOS compatibility for watch faces">

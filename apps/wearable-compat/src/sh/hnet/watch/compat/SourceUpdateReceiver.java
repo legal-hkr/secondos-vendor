@@ -20,6 +20,8 @@ public final class SourceUpdateReceiver extends BroadcastReceiver {
     private static final String EXTRA_PROVIDER_COMPONENT = "android.support.wearable.complications.EXTRA_PROVIDER_COMPONENT";
     private static final String EXTRA_COMPLICATION_IDS = "android.support.wearable.complications.EXTRA_COMPLICATION_IDS";
     private static final String EXTRA_PENDING_INTENT = "android.support.wearable.complications.EXTRA_PENDING_INTENT";
+    /** What a source's service answers to. */
+    private static final String ACTION_SOURCE = "android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST";
 
     // The launcher's (LauncherApplication)
     private static final String LAUNCHER = "sh.hnet.watch.launcher";
@@ -40,7 +42,7 @@ public final class SourceUpdateReceiver extends BroadcastReceiver {
             // Extras of another kind than the request has: not a request
             return;
         }
-        if (source == null || sender == null || !source.getPackageName().equals(sender.getCreatorPackage())) {
+        if (source == null || sender == null || !source.getPackageName().equals(sender.getCreatorPackage()) || !Offered.by(context, ACTION_SOURCE, source)) {
             return;
         }
         Intent word = new Intent(ACTION_SLOT_SOURCE_CHANGED).setPackage(LAUNCHER).putExtra(EXTRA_SOURCE, source);
