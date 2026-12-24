@@ -18,7 +18,6 @@ import android.view.View;
 import androidx.dynamicanimation.animation.DynamicAnimation;
 import androidx.dynamicanimation.animation.FloatValueHolder;
 import androidx.dynamicanimation.animation.SpringAnimation;
-import androidx.dynamicanimation.animation.SpringForce;
 
 import com.android.systemui.R;
 
@@ -41,16 +40,13 @@ public class FailurePopupView extends View {
     /** MotionTokens.DurationShort2: the delay before the container and the text animate. */
     private static final long ANIMATION_DELAY_MS = 100L;
     private static final float START_ANGLE = -45f;
-    // Wear M3's standard MotionScheme (the default): spring stiffnesses, all without bounce
-    private static final float DEFAULT_SPATIAL_STIFFNESS = 500f;
-    private static final float SLOW_EFFECTS_STIFFNESS = 260f;
-    private static final float FAST_EFFECTS_STIFFNESS = 1400f;
     /** titleMedium's weight (variable; the platform picks its nearest). */
     private static final int TEXT_WEIGHT = 550;
     private static final int MAX_LINES = 3;
 
     private final Paint mContainerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final TextPaint mTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final int mBackground;
     private final Drawable mIcon;
     private final float mContainerSize;
     private final float mStartCorner;
@@ -78,6 +74,7 @@ public class FailurePopupView extends View {
 
     public FailurePopupView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        mBackground = context.getColor(R.color.secondos_kg_background);
         mContainerPaint.setColor(context.getColor(R.color.secondos_kg_failure_container));
         mTextPaint.setColor(context.getColor(R.color.secondos_kg_on_background));
         mTextPaint.setTextSize(getResources().getDimension(R.dimen.secondos_kg_failure_text));
@@ -91,12 +88,10 @@ public class FailurePopupView extends View {
         mSide = getResources().getDimension(R.dimen.secondos_kg_failure_side);
         mSwipe = new SwipeRightDetector(this);
 
-        mShapeSpring = spring(mShape, 1f, DEFAULT_SPATIAL_STIFFNESS);
-        mRotationSpring = spring(mRotation, 0f, SLOW_EFFECTS_STIFFNESS);
-        mTextSpring = spring(mTextAlpha, 1f, FAST_EFFECTS_STIFFNESS);
-        mExitSpring = new SpringAnimation(this, DynamicAnimation.ALPHA, 0f);
-        mExitSpring.getSpring().setStiffness(FAST_EFFECTS_STIFFNESS)
-                .setDampingRatio(SpringForce.DAMPING_RATIO_NO_BOUNCY);
+        mShapeSpring = redrawing(Motion.spring(mShape, 1f, Motion.DEFAULT_SPATIAL));
+        mRotationSpring = redrawing(Motion.spring(mRotation, 0f, Motion.SLOW_EFFECTS));
+        mTextSpring = redrawing(Motion.spring(mTextAlpha, 1f, Motion.FAST_EFFECTS));
+        mExitSpring = Motion.spring(this, DynamicAnimation.ALPHA, 0f, Motion.FAST_EFFECTS);
         mExitSpring.addEndListener((animation, canceled, value, velocity) -> {
             if (!canceled) {
                 hideNow();
@@ -106,11 +101,8 @@ public class FailurePopupView extends View {
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
     }
 
-    private SpringAnimation spring(FloatValueHolder holder, float target, float stiffness) {
-        SpringAnimation spring = new SpringAnimation(holder);
-        spring.setSpring(new SpringForce(target).setStiffness(stiffness)
-                .setDampingRatio(SpringForce.DAMPING_RATIO_NO_BOUNCY));
-        spring.setMinimumVisibleChange(DynamicAnimation.MIN_VISIBLE_CHANGE_SCALE);
+    /** The pop-up drawn anew with every step of {@code spring}. */
+    private SpringAnimation redrawing(SpringAnimation spring) {
         spring.addUpdateListener((animation, value, velocity) -> invalidate());
         return spring;
     }
@@ -209,7 +201,7 @@ public class FailurePopupView extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
-        canvas.drawColor(getContext().getColor(R.color.secondos_kg_background));
+        canvas.drawColor(mBackground);
         int textWidth = Math.max(0, Math.round(getWidth() - 2 * mSide));
         if (mLayout == null || mLayout.getWidth() != textWidth) {
             mLayout = StaticLayout.Builder.obtain(mText, 0, mText.length(), mTextPaint, textWidth)

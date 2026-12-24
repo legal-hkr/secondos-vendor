@@ -9,10 +9,8 @@ import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import android.util.AttributeSet;
 
-import androidx.dynamicanimation.animation.DynamicAnimation;
 import androidx.dynamicanimation.animation.FloatValueHolder;
 import androidx.dynamicanimation.animation.SpringAnimation;
-import androidx.dynamicanimation.animation.SpringForce;
 
 import com.android.keyguard.PasswordTextView;
 import com.android.systemui.R;
@@ -35,9 +33,6 @@ public class ShapeEntryView extends PasswordTextView {
         void onDigitAppended();
     }
 
-    // Wear M3 MotionScheme fastEffectsSpec(): spring(Spring.DampingRatioNoBouncy, stiffness 1400)
-    private static final float FAST_EFFECTS_STIFFNESS = 1400f;
-    private static final float FAST_EFFECTS_DAMPING = SpringForce.DAMPING_RATIO_NO_BOUNCY;
     // Wear M3 titleSmall's weight (a variable-font weight; the platform picks its nearest)
     private static final int LABEL_WEIGHT = 550;
 
@@ -187,11 +182,7 @@ public class ShapeEntryView extends PasswordTextView {
         Shape(int index, Drawable drawable) {
             mIndex = index;
             mDrawable = drawable;
-            mSpring = new SpringAnimation(mValue);
-            mSpring.setSpring(new SpringForce(1f)
-                    .setStiffness(FAST_EFFECTS_STIFFNESS)
-                    .setDampingRatio(FAST_EFFECTS_DAMPING));
-            mSpring.setMinimumVisibleChange(DynamicAnimation.MIN_VISIBLE_CHANGE_SCALE);
+            mSpring = Motion.spring(mValue, 1f, Motion.FAST_EFFECTS);
             mSpring.addUpdateListener((animation, value, velocity) -> {
                 mProgress = value;
                 invalidate();

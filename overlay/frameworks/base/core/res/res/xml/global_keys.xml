@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SecondOS: the watch's buttons go to the launcher whatever is on screen (it starts the app
      assigned to each). PhoneWindowManager sends ACTION_GLOBAL_BUTTON with the key event. The key
-     codes are those of the stock key layouts of the watches SecondOS runs on (Summit 3:
-     gpio-keys.kl); a code a watch doesn't have is never sent. -->
+     codes are those of the key layouts of the watches SecondOS runs on (Summit 3: STEM_PRIMARY
+     from the gpio-keys device, STEM_1 from qpnp_pon); a code a watch doesn't have is never sent. -->
 <global_keys version="1">
     <key keyCode="KEYCODE_STEM_PRIMARY" component="sh.hnet.watch.launcher/.device.ButtonReceiver" />
     <key keyCode="KEYCODE_STEM_1" component="sh.hnet.watch.launcher/.device.ButtonReceiver" />

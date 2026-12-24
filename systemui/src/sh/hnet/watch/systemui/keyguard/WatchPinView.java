@@ -11,7 +11,6 @@ import android.view.View;
 
 import androidx.dynamicanimation.animation.DynamicAnimation;
 import androidx.dynamicanimation.animation.SpringAnimation;
-import androidx.dynamicanimation.animation.SpringForce;
 
 import com.android.internal.widget.ILockSettings;
 import com.android.internal.widget.LockPatternUtils;
@@ -58,11 +57,6 @@ public class WatchPinView extends KeyguardPINView {
     private static final int MIN_AUTO_LENGTH = 4;
     private static final int MAX_AUTO_LENGTH = 6;
 
-    // The pad appears with Wear M3's defaultEffectsSpec and goes with its fastEffectsSpec (standard scheme)
-    private static final float DEFAULT_EFFECTS_STIFFNESS = 500f;
-    private static final float FAST_EFFECTS_STIFFNESS = 1400f;
-    private static final float DEFAULT_SPATIAL_STIFFNESS = 500f;
-
     private final List<View> mKeys = new ArrayList<>();
     private ShapeEntryView mEntry;
     private View mPad;
@@ -107,7 +101,7 @@ public class WatchPinView extends KeyguardPINView {
         mLockout = findViewById(R.id.secondos_lockout);
         mFailure = findViewById(R.id.secondos_failure);
         mSwipe = new SwipeRightDetector(this);
-        mAppear = spring(mPad, DynamicAnimation.ALPHA, 1f, DEFAULT_EFFECTS_STIFFNESS);
+        mAppear = Motion.spring(mPad, DynamicAnimation.ALPHA, 1f, Motion.DEFAULT_EFFECTS);
     }
 
     // The PIN's length and checking it
@@ -297,10 +291,12 @@ public class WatchPinView extends KeyguardPINView {
 
     @Override
     public void reset() {
-        // An unlock cut short (the screen went off during its fade, review): the pad shows again in full
-        if (mFade != null) {
-            mFade.cancel();
-            mFade = null;
+        // An unlock cut short (the screen went off during its fade, review): the pad shows again in full. The cancelled
+        // fade tells of its end; whether that still unlocks is WatchKeyguardBouncer's to say.
+        SpringAnimation fade = mFade;
+        mFade = null;
+        if (fade != null) {
+            fade.cancel();
         }
         setAlpha(1f);
         setTranslationX(0f);
@@ -346,20 +342,13 @@ public class WatchPinView extends KeyguardPINView {
     @Override
     public boolean startDisappearAnimation(Runnable finishRunnable) {
         mAppear.skipToEnd();
-        SpringAnimation fade = spring(this, DynamicAnimation.ALPHA, 0f, FAST_EFFECTS_STIFFNESS);
+        SpringAnimation fade = Motion.spring(this, DynamicAnimation.ALPHA, 0f, Motion.FAST_EFFECTS);
         if (finishRunnable != null) {
             fade.addEndListener((animation, canceled, value, velocity) -> finishRunnable.run());
         }
         mFade = fade;
         fade.start();
         return true;
-    }
-
-    private static SpringAnimation spring(View view, DynamicAnimation.ViewProperty property, float target,
-            float stiffness) {
-        SpringAnimation spring = new SpringAnimation(view, property, target);
-        spring.getSpring().setStiffness(stiffness).setDampingRatio(SpringForce.DAMPING_RATIO_NO_BOUNCY);
-        return spring;
     }
 
     // Back: a swipe to the right
@@ -400,7 +389,7 @@ public class WatchPinView extends KeyguardPINView {
                 if (back) {
                     goBack();
                 } else {
-                    spring(this, DynamicAnimation.TRANSLATION_X, 0f, DEFAULT_SPATIAL_STIFFNESS).start();
+                    Motion.spring(this, DynamicAnimation.TRANSLATION_X, 0f, Motion.DEFAULT_SPATIAL).start();
                 }
                 return true;
             case MotionEvent.ACTION_CANCEL:
