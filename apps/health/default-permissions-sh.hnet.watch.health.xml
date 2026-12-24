@@ -4,10 +4,11 @@
     <exception package="sh.hnet.watch.health">
         <!-- The step counter -->
         <permission name="android.permission.ACTIVITY_RECOGNITION" fixed="false" />
-        <!-- The heart rate, now and then: the optical sensor, on for a measurement of under a minute -->
+        <!-- The heart rate: the optical sensor, on for a measurement of under a minute now and then, and all through a workout -->
         <permission name="android.permission.BODY_SENSORS" fixed="false" />
-        <!-- Measuring the step length with GPS: only while the watch's Location is on, and of a position only its
-             speed is read. No background location: the app's one process is persistent. -->
+        <!-- A workout's route, distance and speed, kept with the workout, and the measured step length, of which no
+             position is kept: only while the watch's Location is on. No background location: the app's one process is
+             persistent. -->
         <permission name="android.permission.ACCESS_FINE_LOCATION" fixed="false" />
         <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="false" />
     </exception>
