@@ -52,8 +52,8 @@ PRODUCT_PACKAGE_OVERLAYS += vendor/secondos/overlay
 # devices (system/core/adb/daemon/main.cpp), so a userdebug build would let any
 # computer in without asking. A new computer is authorized through Settings'
 # dialog (config_customAdbPublicKeyConfirmationComponent). SECONDOS_ADB_KEYS
-# (set by build.sh) names a file in adb_keys format with the computers trusted
-# from the first boot; AOSP installs it in eng and userdebug builds only.
+# (given to build.sh) names a file in adb_keys format with the computers trusted
+# from the first boot, for development images: never in one that is published.
 #
 # The kernel's messages go into logd as well (logd reads them by default on eng builds only), so the
 # persistent log (persist.logd.logpersistd=logcatd) keeps them across a crash: the kernel has no pstore.

@@ -48,7 +48,7 @@ java signing/ExportKeys.java secondos.p12 signing/release-certs.txt
 
 A watch moving to other keys keeps its data (Android accepts new signatures of system apps), but a data reset is the clean move.
 
-ADB asks for authorization on every build; a new computer is allowed on the watch. In userdebug builds, `SECONDOS_ADB_KEYS` can name a file with the public ADB keys (`~/.android/adbkey.pub`) of computers to trust from the first boot.
+ADB asks for authorization on every build; a new computer is allowed on the watch. For development, `SECONDOS_ADB_KEYS=FILE vendor/secondos/build.sh bluefish` makes an image that trusts the computers whose public ADB keys (`~/.android/adbkey.pub`) the file holds from the first boot. Never publish such an image: `sign.sh` says so, and a `user` build with keys is refused.
 
 ## License
 

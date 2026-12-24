@@ -16,9 +16,9 @@
 # a watch in use.
 #
 # SECONDOS_ADB_KEYS: a file in adb_keys format (one or more adbkey.pub lines)
-# with the computers ADB trusts from the first boot, in userdebug builds. Default:
-# ~/Projekty/SecondOS/adb_keys, if it exists. Without it every computer is
-# authorized through Settings' dialog.
+# with the computers ADB trusts from the first boot, for development images
+# only: a user build refuses it. Never the default: without it every computer is
+# authorized through Settings' dialog, and a build that carries a key ends here.
 set -eo pipefail
 
 DEVICE=${1:?usage: build.sh DEVICE [userdebug|user]}
@@ -40,13 +40,11 @@ export PLATFORM_SECURITY_PATCH=2023-12-01
 export BUILD_NUMBER=${BUILD_NUMBER:-$(date -u +%Y%m%d%H%M)}
 echo "Build number ${BUILD_NUMBER}"
 
-if [[ -z ${SECONDOS_ADB_KEYS} && -f ${HOME}/Projekty/SecondOS/adb_keys ]]; then
-    SECONDOS_ADB_KEYS=${HOME}/Projekty/SecondOS/adb_keys
-fi
 if [[ -n ${SECONDOS_ADB_KEYS} ]]; then
+    [[ ${VARIANT} != user ]] || { echo "SECONDOS_ADB_KEYS: not in a user build" >&2; exit 1; }
     SECONDOS_ADB_KEYS=$(readlink -f "${SECONDOS_ADB_KEYS}")
     [[ -f ${SECONDOS_ADB_KEYS} ]] || { echo "SECONDOS_ADB_KEYS: no such file: ${SECONDOS_ADB_KEYS}" >&2; exit 1; }
-    echo "ADB trusts the computers in ${SECONDOS_ADB_KEYS}"
+    echo "Development image, not to be published: ADB trusts the computers in ${SECONDOS_ADB_KEYS}"
 else
     echo "No SECONDOS_ADB_KEYS: every computer asks for authorization on the watch"
 fi
@@ -60,11 +58,18 @@ lunch "secondos_${DEVICE}-${VARIANT}"
 # regenerates them): the generated ones go, so this build writes its own.
 rm -f "${ANDROID_PRODUCT_OUT}"/obj/ETC/system_build_prop_intermediates/build.prop \
     "${ANDROID_PRODUCT_OUT}"/{system,system_ext,product}/build.prop
+# The ADB keys an earlier build installed: a file no longer built stays in the image's directory.
+rm -f "${ANDROID_PRODUCT_OUT}/root/adb_keys"
 m systemimage systemextimage productimage target-files-package otatools-package zip2zip apksigner
 
 # The newest package. Read to the end of the list (sed, not head): a reader that leaves after the first line breaks
 # the pipe once the list of earlier packages is long, and with pipefail the build ended here, its result not written.
 TARGET_FILES=$(ls -t "${ANDROID_PRODUCT_OUT}"/obj/PACKAGING/target_files_intermediates/*-target_files-*.zip | sed -n 1p)
+files=$(unzip -Z1 "${TARGET_FILES}")
+if [[ -z ${SECONDOS_ADB_KEYS} ]] && grep -q '\(^\|/\)adb_keys$' <<< "${files}"; then
+    echo "error: the build carries ADB keys nobody asked for" >&2
+    exit 1
+fi
 UNSIGNED=${ANDROID_PRODUCT_OUT}/secondos/unsigned
 rm -rf "${ANDROID_PRODUCT_OUT}/secondos"
 mkdir -p "${UNSIGNED}/aosp-certs"

@@ -19,8 +19,9 @@
 # are replaced, and the build is tagged release-keys. The keys are read from
 # the keystore (the password is typed in) into a directory in memory for the
 # run only. The script refuses a keystore whose certificates differ from
-# signing/release-certs.txt, and images in which an APK or the SELinux policy
-# still carries one of AOSP's public certificates (presigned APKs are listed).
+# signing/release-certs.txt, a user build that carries ADB keys, and images in
+# which an APK or the SELinux policy still carries one of AOSP's public
+# certificates (presigned APKs are listed).
 set -euo pipefail
 
 usage="usage: sign.sh BUILD KEYSTORE"
@@ -43,6 +44,15 @@ done
 for image in "${IMAGES[@]}"; do
     [[ ! -e ${BUILD}/${image}.img ]] || fail "${BUILD}/${image}.img exists: this build is signed already"
 done
+
+# A user build is one to publish: no computer may be trusted in it from the first boot (build.sh, SECONDOS_ADB_KEYS).
+files=$(unzip -Z1 "${UNSIGNED}/target_files.zip")
+variant=$(unzip -p "${UNSIGNED}/target_files.zip" SYSTEM/build.prop | sed -n 's/^ro.build.type=//p')
+adb_keys=no
+if grep -q '\(^\|/\)adb_keys$' <<< "${files}"; then
+    adb_keys=yes
+    [[ ${variant} == userdebug ]] || fail "ADB keys in a build of type '${variant}': computers the watch would trust without asking"
+fi
 
 # The keys go to memory only.
 MEMORY=${XDG_RUNTIME_DIR:-/dev/shm}
@@ -142,9 +152,9 @@ cat "${BUILD}/SHA256SUMS"
 
 # ADB asks for authorization (config/secondos.mk); say which computers the
 # image trusts from the first boot (build.sh, SECONDOS_ADB_KEYS).
-adb_keys=$(unzip -p "${UNSIGNED}/target_files.zip" ROOT/adb_keys 2> /dev/null | grep -c . || true)
-if [[ ${adb_keys} -gt 0 ]]; then
-    echo "ADB trusts ${adb_keys} computer(s) from the first boot"
+if [[ ${adb_keys} == yes ]]; then
+    echo "DEVELOPMENT IMAGES, NOT TO BE PUBLISHED: ADB trusts these computers from the first boot:"
+    unzip -p "${UNSIGNED}/target_files.zip" ROOT/adb_keys | sed 's/^[^ ]* */  /'
 else
     echo "No computer is trusted from the first boot: ADB asks on the watch (Settings' dialog)"
 fi
