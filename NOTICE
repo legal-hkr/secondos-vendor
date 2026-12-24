@@ -1,0 +1,43 @@
+SecondOS – common configuration (secondos-vendor)
+Copyright (C) 2026 HKr
+
+secondos-vendor is free software under the GNU General Public License, version 3 (the file LICENSE), with the
+additional permission below. Files that come from other projects keep their own licenses: they are listed
+at the end.
+
+
+Additional permission under section 7 of the GNU General Public License, version 3
+
+Apps and watch faces that only run on SecondOS may be under any license. As an additional permission under
+section 7 of the GNU General Public License, version 3, the copyright holders of secondos-vendor allow you to run
+independent apps and watch faces on SecondOS and to distribute them together with it, also when they load its
+shared libraries (such as clockwork-ambient) or exchange data with it through its interfaces: services, content
+providers, broadcasts, complications and tiles. Doing so alone doesn't bring such an app or watch face under the
+GNU General Public License. An app or a watch face is independent if it contains no code of SecondOS beyond what
+using those interfaces takes.
+
+This permission doesn't extend to changed versions of SecondOS's own code, which stay under the GNU General
+Public License. If you change secondos-vendor, you may extend this permission to your version, but you don't have to; if
+you don't want to, delete this statement from your version.
+
+
+Works of others
+
+The Android Open Source Project, Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0):
+
+- systemui/res/layout/super_notification_shade.xml, systemui/AndroidManifest.xml and systemui/Android.bp: from
+  AOSP's SystemUI (frameworks/base/packages/SystemUI), changed for the watch.
+- systemui/tools/shapes/src/main/kotlin/GenerateShapes.kt and the shapes it makes, systemui/res-keyguard/drawable/
+  secondos_pin_shape_*.xml: Material 3 Expressive's shapes from Jetpack Compose Material 3.
+- systemui/res-keyguard/drawable/secondos_ic_failure.xml: the failure icon of Compose Material 3 for Wear OS.
+- overlay/: the resources take the place of AOSP's of the same names and keep their names and view IDs; parts of
+  overlay/packages/apps/PermissionController/res/layout/grant_permissions.xml, of the themes and of the styles follow
+  AOSP's files.
+
+Material Symbols by Google, Apache License, Version 2.0:
+
+- secondos_ic_backspace.xml and secondos_ic_check.xml in systemui/res-keyguard/drawable/, secondos_ic_error.xml in
+  overlay/frameworks/base/core/res/res/drawable/.
+
+systemui/NOTICE gives the versions. The NOTICE files in apps/ name what the apps of the image are made of; AOSP's
+build puts them into the image's own list of licenses, which the watch shows in Settings.

@@ -49,3 +49,7 @@ java signing/ExportKeys.java secondos.p12 signing/release-certs.txt
 A watch moving to other keys keeps its data (Android accepts new signatures of system apps), but a data reset is the clean move.
 
 ADB asks for authorization on every build; a new computer is allowed on the watch. In userdebug builds, `SECONDOS_ADB_KEYS` can name a file with the public ADB keys (`~/.android/adbkey.pub`) of computers to trust from the first boot.
+
+## License
+
+[GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.en.html), with an additional permission: apps and watch faces that only run on SecondOS may be under any license. The permission's text and the files that come from the Android Open Source Project, which keep their own licenses, are in [NOTICE](NOTICE).
